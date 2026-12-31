@@ -2,355 +2,428 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Narpavi Money & Life Hub</title>
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f59e0b" />
   <style>
-    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; }
-    * { box-sizing:border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); padding-bottom:76px; }
-    .hero { background:linear-gradient(90deg,#f59e0b,#facc15,#10b981); padding:16px; border-radius:0 0 18px 18px; }
-    .hero h1 { margin:0; font-size:20px; }
-    .wrap { padding:14px; max-width:980px; margin:auto; }
-    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
-    @media(min-width:700px){ .kpis{ grid-template-columns:repeat(4,1fr);} }
-    .kpi { padding:12px; border-radius:12px; font-weight:800; border-left:5px solid; }
-    .k-inc { background:#dcfce7; border-color:#16a34a; color:#052e16; }
-    .k-exp { background:#fee2e2; border-color:#dc2626; color:#450a0a; }
-    .k-net { background:#dbeafe; border-color:#2563eb; color:#172554; }
-    .k-rem { background:#fef3c7; border-color:#d97706; color:#451a03; }
-    .kpi small { display:block; font-size:11px; opacity:.85; }
-    .kpi span { font-size:18px; }
-    .card { background:var(--card); border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
-    .tabs { position:fixed; bottom:0; left:0; right:0; background:#0f172a; display:flex; justify-content:space-around; padding:8px 4px; z-index:99; }
-    .tabs button { background:none; border:none; color:#cbd5e1; font-size:11px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; }
-    .tabs button.active { color:#facc15; }
-    input, select { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px; margin:4px 0 10px; font-size:14px; }
-    .btn { background:#0f172a; color:#fff; border:none; padding:11px 16px; border-radius:10px; font-weight:700; width:100%; cursor:pointer; }
-    .btn-amber { background:#f59e0b; color:#0f172a; }
-    .rem-item { padding:10px 12px; border-radius:10px; margin-bottom:8px; border-left:5px solid #16a34a; background:#f0fdf4; font-size:13px; }
-    .rem-over { border-color:#dc2626; background:#fef2f2; }
-    .grid2 { display:grid; grid-template-columns:1fr; gap:10px; }
-    @media(min-width:700px){ .grid2{ grid-template-columns:1fr 1fr;} }
-    .food-card { border:2px solid; border-radius:12px; padding:10px; font-size:13px; }
-    .badge { background:#fff; padding:2px 7px; border-radius:6px; font-weight:700; font-size:11px; margin-right:4px; }
-    table { width:100%; border-collapse:collapse; font-size:12px; }
-    th, td { text-align:left; padding:7px 6px; border-bottom:1px solid #e2e8f0; }
-    .hidden { display:none !important; }
-    #lockScreen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; }
+    :root{
+      --bg:#0b1120;--card:#ffffff;--ink:#0f172a;--muted:#64748b;
+      --g1:#f59e0b;--g2:#10b981;--g3:#06b6d4;--accent:#6366f1;--danger:#ef4444;
+      --r:18px;--shadow:0 12px 30px rgba(15,23,42,.12);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:radial-gradient(circle at 15% 0%,#1e293b 0%,var(--bg) 55%);
+      color:var(--ink);min-height:100vh;padding-bottom:92px;
+    }
+    .lock{
+      position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;
+      background:linear-gradient(135deg,#0f172a,#1e1b4b);
+    }
+    .lock-box{
+      width:100%;max-width:360px;background:#fff;border-radius:24px;padding:28px;
+      text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.45);
+    }
+    .hero{
+      margin:12px;padding:18px 20px;border-radius:24px;color:#fff;
+      background:linear-gradient(120deg,#f59e0b 0%,#ec4899 48%,#6366f1 100%);
+      box-shadow:0 16px 35px rgba(236,72,153,.25);
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+    }
+    .hero h1{margin:0;font-size:1.2rem;letter-spacing:.2px}
+    .status{font-size:.82rem;opacity:.95;margin-top:4px;display:flex;align-items:center;gap:6px}
+    .btn{
+      border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;
+      background:#0f172a;color:#fff;font-size:.86rem;transition:.15s transform;
+    }
+    .btn:active{transform:scale(.97)}
+    .btn-grad{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff}
+    .btn-soft{background:#f1f5f9;color:#0f172a}
+    .btn-danger{background:#fee2e2;color:#b91c1c}
+    .wrap{max-width:980px;margin:0 auto;padding:0 12px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+    @media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{
+      background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);
+      border-left:5px solid var(--accent);
+    }
+    .kpi:nth-child(1){border-color:#10b981}
+    .kpi:nth-child(2){border-color:#ef4444}
+    .kpi:nth-child(3){border-color:#3b82f6}
+    .kpi:nth-child(4){border-color:#f59e0b}
+    .kpi small{color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase}
+    .kpi b{display:block;font-size:1.28rem;margin-top:4px}
+    .card{
+      background:var(--card);border-radius:22px;padding:18px;margin:12px 0;
+      box-shadow:var(--shadow);
+    }
+    .card h2{margin:0 0 12px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}}
+    input,select{
+      width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid #e2e8f0;
+      font-size:.95rem;background:#f8fafc;outline:none;
+    }
+    input:focus,select:focus{border-color:#6366f1;background:#fff}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+    .chip{
+      padding:7px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;
+      font-size:.82rem;font-weight:600;cursor:pointer;
+    }
+    .chip.active{background:#0f172a;color:#fff;border-color:#0f172a}
+    .bar-wrap{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px}
+    .bar{height:100%;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);width:0%;transition:.35s}
+    .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+    .day{
+      padding:8px 4px;border-radius:10px;text-align:center;font-size:.8rem;
+      background:#f1f5f9;font-weight:600;
+    }
+    .day.hit{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff}
+    table{width:100%;border-collapse:collapse;font-size:.88rem}
+    th,td{padding:10px 8px;border-bottom:1px solid #f1f5f9;text-align:left}
+    th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
+    .pill{padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+    .in{background:#dcfce7;color:#166534}.ex{background:#fee2e2;color:#991b1b}
+    .tab{display:none}.tab.active{display:block}
+    .nav{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:50;
+      background:rgba(15,23,42,.94);backdrop-filter:blur(12px);
+      border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+      box-shadow:0 16px 35px rgba(0,0,0,.35);
+    }
+    .nav button{
+      background:transparent;border:0;color:#94a3b8;padding:8px 4px;border-radius:14px;
+      font-size:.74rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;
+    }
+    .nav button.active{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}
+    .fab{
+      position:fixed;right:18px;bottom:84px;z-index:45;width:54px;height:54px;border-radius:50%;
+      border:0;color:#fff;font-size:1.5rem;cursor:pointer;
+      background:linear-gradient(135deg,#10b981,#06b6d4);box-shadow:0 12px 26px rgba(6,182,212,.45);
+    }
+    .toast{
+      position:fixed;top:16px;right:16px;z-index:120;background:#0f172a;color:#fff;
+      padding:10px 14px;border-radius:12px;font-size:.85rem;display:none;
+    }
   </style>
 </head>
 <body>
+  <div class="toast" id="toast"></div>
 
-<div id="lockScreen">
-  <div class="card" style="max-width:360px;width:100%;color:#0f172a;text-align:center;">
-    <h2>🔐 Narpavi Hub</h2>
-    <p style="font-size:13px;color:#475569;">Enter your PIN to unlock</p>
-    <input id="pinInput" type="password" placeholder="Enter 1234" />
-    <button class="btn btn-amber" onclick="unlock()">Unlock App</button>
-    <p id="lockErr" style="color:#dc2626;font-size:12px;"></p>
-  </div>
-</div>
-
-<div id="app" class="hidden">
-  <div class="hero">
-    <h1>💰 Narpavi Money & Life Hub</h1>
-    <div style="font-size:12px;font-weight:600;display:flex;justify-content:space-between;margin-top:4px;">
-      <span id="syncStatus">Live Google Sheet Sync</span>
-      <span onclick="loadData()" style="cursor:pointer;text-decoration:underline;">🔄 Sync Now</span>
+  <div class="lock" id="lockScreen">
+    <div class="lock-box">
+      <div style="font-size:2.2rem">🔐</div>
+      <h2 style="margin:8px 0 4px">Narpavi Hub</h2>
+      <p style="margin:0 0 14px;color:#64748b;font-size:.9rem">Enter PIN to unlock</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter 1234" style="text-align:center;margin-bottom:10px" />
+      <button class="btn btn-grad" style="width:100%" onclick="unlockApp()">Unlock App</button>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="kpis">
-      <div class="kpi k-inc"><small>INCOME</small><span id="kInc">₹0</span></div>
-      <div class="kpi k-exp"><small>EXPENSE</small><span id="kExp">₹0</span></div>
-      <div class="kpi k-net"><small>BALANCE</small><span id="kNet">₹0</span></div>
-      <div class="kpi k-rem"><small>REMINDERS</small><span id="kRem">0</span></div>
-    </div>
+    <header class="hero">
+      <div>
+        <h1>✨ Narpavi Money & Life Hub</h1>
+        <div class="status"><span id="syncStatus">Ready</span> • <span id="monthLabel"></span></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="syncAll()">🔄 Sync</button>
+        <button class="btn btn-soft" onclick="lockNow()">🔒</button>
+      </div>
+    </header>
 
-    <!-- MONEY -->
-    <div id="tab-money">
+    <section class="kpis">
+      <div class="kpi"><small>Income</small><b id="kpiInc">₹0</b></div>
+      <div class="kpi"><small>Expense</small><b id="kpiExp">₹0</b></div>
+      <div class="kpi"><small>Balance</small><b id="kpiBal">₹0</b></div>
+      <div class="kpi"><small>Reminders</small><b id="kpiRem">0</b></div>
+    </section>
+
+    <!-- MONEY TAB -->
+    <section id="tab-money" class="tab active">
       <div class="card">
-        <h3>➕ Add Transaction</h3>
-        <div class="grid2">
-          <input id="tDate" type="date" />
-          <select id="tType"><option>Expense</option><option>Income</option><option>Transfer</option></select>
-          <input id="tCat" placeholder="Category (EB bill, Grocery, Rent...)" />
-          <input id="tAmt" type="number" placeholder="Amount ₹" />
+        <h2>Spend vs Income Meter <span id="spendPct" style="font-size:.85rem;color:#64748b">0%</span></h2>
+        <div class="bar-wrap"><div class="bar" id="spendBar"></div></div>
+      </div>
+
+      <div class="card" id="txnCard">
+        <h2>➕ Add Transaction</h2>
+        <div class="chips" id="quickCats">
+          <span class="chip" onclick="setCat('Grocery')">🥗 Grocery</span>
+          <span class="chip" onclick="setCat('EB Bill')">⚡ EB Bill</span>
+          <span class="chip" onclick="setCat('Rent')">🏠 Rent</span>
+          <span class="chip" onclick="setCat('Transport')">🚌 Transport</span>
+          <span class="chip" onclick="setCat('Medical')">💊 Medical</span>
+          <span class="chip" onclick="setCat('Salary')">💼 Salary</span>
         </div>
-        <input id="tNote" placeholder="Sub Note / Description" />
-        <button class="btn btn-amber" onclick="saveTxn()">💾 Save Transaction</button>
-      </div>
-      <div class="card">
-        <h3>📋 Recent Transactions</h3>
-        <div style="overflow-x:auto;"><table id="txnTable"></table></div>
-      </div>
-    </div>
-
-    <!-- REMINDERS -->
-    <div id="tab-rems" class="hidden">
-      <div class="card">
-        <h3>🔔 Add Reminder</h3>
-        <input id="rTitle" placeholder="Title (Recharge, Tax, Birthday...)" />
-        <div class="grid2">
-          <select id="rCat"><option>Recharge</option><option>Taxes</option><option>Birthday</option><option>EB bill</option><option>Gold seetu</option><option>Trichy shop rent</option><option>Health & Diet</option></select>
-          <input id="rAmt" type="number" placeholder="Amount ₹ (optional)" />
-          <input id="rDue" type="date" />
-          <select id="rFreq"><option>Monthly</option><option>Yearly</option><option>Daily</option><option>One-Time</option></select>
+        <div class="grid">
+          <input type="date" id="tDate" />
+          <select id="tType"><option value="Expense">Expense</option><option value="Income">Income</option></select>
+          <input type="text" id="tCat" placeholder="Category (EB bill, Grocery...)" />
+          <input type="number" id="tAmt" placeholder="Amount ₹" />
         </div>
-        <button class="btn" onclick="saveRem()">💾 Save Reminder</button>
+        <input type="text" id="tNote" placeholder="Sub Note / Description" style="margin-top:10px" />
+        <button class="btn btn-grad" style="width:100%;margin-top:12px" onclick="saveTxn()">💾 Save Transaction</button>
       </div>
-      <div class="card">
-        <h3>📌 Active Reminders</h3>
-        <div id="remList"></div>
-      </div>
-    </div>
 
-    <!-- DIET -->
-    <div id="tab-diet" class="hidden">
       <div class="card">
-        <h3>🍽️ Log Morning / Lunch / Dinner</h3>
-        <div class="grid2">
-          <input id="mDate" type="date" />
-          <select id="mSlot"><option>Morning</option><option>Lunch</option><option>Dinner</option></select>
-          <select id="mFood"></select>
-          <input id="mQty" type="number" value="150" placeholder="Grams" />
+        <h2>
+          <span>📋 Recent Transactions</span>
+          <input id="tSearch" placeholder="Search..." oninput="renderTxns()" style="max-width:170px;padding:7px 10px;font-size:.82rem" />
+        </h2>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead>
+            <tbody id="txnBody"></tbody>
+          </table>
         </div>
-        <label style="font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:10px;">
-          <input id="mAll" type="checkbox" style="width:auto;margin:0;" checked /> Same Food & Qty for ALL Family Members
-        </label>
-        <button class="btn btn-amber" onclick="saveMeal()">💾 Save Meal</button>
       </div>
-      <div class="card">
-        <h3>🥗 TN Vegetables & Non-Veg (Per 100g)</h3>
-        <div id="foodGrid" class="grid2"></div>
-      </div>
-    </div>
+    </section>
 
-    <!-- FAMILY -->
-    <div id="tab-family" class="hidden">
+    <!-- REMINDERS TAB -->
+    <section id="tab-reminders" class="tab">
       <div class="card">
-        <h3>👨‍👩‍👧‍👦 Add Family Member</h3>
-        <input id="fName" placeholder="Name (e.g., Priya, Amma)" />
-        <div class="grid2">
-          <input id="fAge" type="number" placeholder="Age" value="30" />
-          <input id="fHt" type="number" placeholder="Height (cm)" value="165" />
-          <input id="fWt" type="number" placeholder="Weight (kg)" value="65" />
-          <select id="fAct"><option>Light / Desk</option><option selected>Moderate Walk</option><option>Active / Workout</option></select>
+        <h2>🔔 Add Reminder</h2>
+        <div class="grid">
+          <input type="date" id="rDate" />
+          <input type="text" id="rTitle" placeholder="Reminder title (EB due, LIC...)" />
         </div>
-        <button class="btn" onclick="saveFamily()">💾 Save Member</button>
+        <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveRem()">Save Reminder</button>
       </div>
       <div class="card">
-        <h3>🎯 Daily Targets</h3>
-        <div style="overflow-x:auto;"><table id="famTable"></table></div>
+        <h2>Upcoming Reminders</h2>
+        <table>
+          <thead><tr><th>Date</th><th>Reminder</th></tr></thead>
+          <tbody id="remBody"></tbody>
+        </table>
       </div>
-    </div>
+    </section>
 
-    <!-- PROJECTS -->
-    <div id="tab-proj" class="hidden">
+    <!-- DIET TAB -->
+    <section id="tab-diet" class="tab">
       <div class="card">
-        <h3>🏗️ Construction & Rent Entry</h3>
-        <div class="grid2">
-          <input id="pDate" type="date" />
-          <select id="pMod"><option>Construction</option><option>Rent</option></select>
-          <input id="pProp" placeholder="Property (Trichy Shop / New House)" />
-          <input id="pStage" placeholder="Stage / Tenant Name" />
+        <h2>🥗 Tamil Nadu Meal Logger</h2>
+        <div class="chips">
+          <span class="chip" onclick="setMeal('Idli + Sambar (250g)',320,10)">Idli + Sambar</span>
+          <span class="chip" onclick="setMeal('Rice + Sambar + Egg (350g)',560,22)">Rice + Sambar + Egg</span>
+          <span class="chip" onclick="setMeal('Chicken Gravy + Chapati',540,34)">Chicken + Chapati</span>
+          <span class="chip" onclick="setMeal('Curd Rice + Poriyal',410,12)">Curd Rice</span>
+        </div>
+        <div class="grid">
+          <input type="date" id="mDate" />
+          <select id="mSlot"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
+          <input type="text" id="mFood" placeholder="Food name" />
+          <input type="number" id="mKcal" placeholder="Calories (kcal)" />
+        </div>
+        <input type="number" id="mProtein" placeholder="Protein (g)" style="margin-top:10px" />
+        <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveMeal()">Log Meal</button>
+      </div>
+      <div class="card">
+        <h2>📅 Nutrition Calendar (Logged Days)</h2>
+        <div class="cal" id="calGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAMILY TAB -->
+    <section id="tab-family" class="tab">
+      <div class="card">
+        <h2>👨‍👩‍👧‍👦 Family & Blood Donor Hub</h2>
+        <div class="grid">
+          <input id="fName" placeholder="Member name" />
+          <input id="fGroup" placeholder="Blood group (e.g. O+)" />
+          <input id="fAge" type="number" placeholder="Age" />
+          <input id="fNote" placeholder="Last donation / Health note" />
+        </div>
+        <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveFamily()">Save Member</button>
+      </div>
+      <div class="card">
+        <h2>Members</h2>
+        <table><thead><tr><th>Name</th><th>Group</th><th>Note</th></tr></thead><tbody id="famBody"></tbody></table>
+      </div>
+    </section>
+
+    <!-- PROJECTS TAB -->
+    <section id="tab-projects" class="tab">
+      <div class="card">
+        <h2>🏗️ Construction & Rent Projects</h2>
+        <div class="grid">
+          <input id="pProp" placeholder="Property / Site name" />
+          <input id="pStage" placeholder="Stage (Rent / Slab / Paint)" />
           <input id="pAmt" type="number" placeholder="Amount ₹" />
-          <select id="pStatus"><option>Collected</option><option>Completed</option><option>In Progress</option><option>Pending</option></select>
+          <input id="pStatus" placeholder="Status (Paid / Pending)" />
         </div>
-        <input id="pNotes" placeholder="Notes" />
-        <button class="btn btn-amber" onclick="saveProj()">💾 Save Entry</button>
+        <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveProj()">Save Project Entry</button>
       </div>
       <div class="card">
-        <h3>🧱 History</h3>
-        <div style="overflow-x:auto;"><table id="projTable"></table></div>
+        <h2>Entries</h2>
+        <table><thead><tr><th>Property</th><th>Stage</th><th>Amount</th><th>Status</th></tr></thead><tbody id="projBody"></tbody></table>
       </div>
-    </div>
+    </section>
   </div>
 
-  <div class="tabs">
-    <button class="active" onclick="showTab('money',this)"><span>💸</span>Money</button>
-    <button onclick="showTab('rems',this)"><span>🔔</span>Reminders</button>
-    <button onclick="showTab('diet',this)"><span>🥗</span>Diet</button>
-    <button onclick="showTab('family',this)"><span>👨‍👩‍👧</span>Family</button>
-    <button onclick="showTab('proj',this)"><span>🏗️</span>Projects</button>
-  </div>
-</div>
+  <button class="fab" title="Quick Add" onclick="openTab('money');document.getElementById('tCat').focus()">+</button>
 
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxDoy8jsUZZ3pvA-9OPbZRZGWZ-IWRZYGnrqk9VBDtuXD53_zvbesoWUQVkkTvHXNwoXw/exec";
-const PIN = "1234";
-const urlKey = new URLSearchParams(location.search).get("key") || "narpavi2026";
-let DB = { transactions:[], reminders:[], family:[], meals:[], projects:[] };
+  <nav class="nav">
+    <button class="active" data-tab="money" onclick="openTab('money')">💰<span>Money</span></button>
+    <button data-tab="reminders" onclick="openTab('reminders')">🔔<span>Alerts</span></button>
+    <button data-tab="diet" onclick="openTab('diet')">🥗<span>Diet</span></button>
+    <button data-tab="family" onclick="openTab('family')">👨‍👩‍👧<span>Family</span></button>
+    <button data-tab="projects" onclick="openTab('projects')">🏗️<span>Projects</span></button>
+  </nav>
 
-const FOODS = [
-  { name:"Murungai Keerai", p:6.4, f:8.2, k:67, bg:"#dcfce7", c:"#15803d", note:"Iron, calcium & fiber rich TN greens" },
-  { name:"Pachai Pattani", p:7.3, f:6.3, k:81, bg:"#d1fae5", c:"#047857", note:"Strong plant protein & fiber" },
-  { name:"Agathi Keerai", p:8.0, f:8.6, k:71, bg:"#ecfdf5", c:"#059669", note:"Traditional high-protein greens" },
-  { name:"Avarakkai / Beans", p:3.6, f:4.8, k:40, bg:"#f0fdf4", c:"#16a34a", note:"Great fiber for daily poriyal" },
-  { name:"Vendakkai (Okra)", p:2.1, f:3.2, k:30, bg:"#fef9c3", c:"#ca8a04", note:"Light fiber-rich fry/poriyal" },
-  { name:"Chicken Breast", p:31.0, f:0.0, k:165, bg:"#fee2e2", c:"#dc2626", note:"Leanest high-protein non-veg" },
-  { name:"Fish (Vanjaram/Rohu)", p:21.5, f:0.0, k:135, bg:"#e0f2fe", c:"#0284c7", note:"Protein + omega-3 fatty acids" },
-  { name:"Whole Egg (2 eggs)", p:13.0, f:0.0, k:155, bg:"#fef3c7", c:"#d97706", note:"Easy complete daily protein" },
-  { name:"Cooked Rice", p:2.7, f:0.4, k:130, bg:"#fefce8", c:"#eab308", note:"Pair with dal & veggies" },
-  { name:"Chapati / Phulka", p:8.5, f:3.8, k:240, bg:"#ffedd5", c:"#c2410c", note:"Higher fiber & protein" }
-];
+  <script>
+    // Keep your existing Apps Script /exec URL below:
+    const API_URL = window.__NARPAVI_API_URL__ || "";
+    const KEY = new URLSearchParams(location.search).get("key") || localStorage.getItem("narpavi_key") || "";
+    const PIN = "1234";
 
-document.getElementById("tDate").valueAsDate = new Date();
-document.getElementById("rDue").valueAsDate = new Date();
-document.getElementById("mDate").valueAsDate = new Date();
-document.getElementById("pDate").valueAsDate = new Date();
+    let state = JSON.parse(localStorage.getItem("narpavi_cache") || "{}");
+    const today = new Date().toISOString().slice(0,10);
+    ["tDate","rDate","mDate"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today;});
+    document.getElementById("monthLabel").textContent = new Date().toLocaleString("en-IN",{month:"short",year:"numeric"});
 
-function unlock(){
-  if(document.getElementById("pinInput").value.trim() === PIN){
-    document.getElementById("lockScreen").classList.add("hidden");
-    document.getElementById("app").classList.remove("hidden");
-    renderFoods();
-    loadData();
-  } else {
-    document.getElementById("lockErr").innerText = "Wrong PIN. Try 1234.";
-  }
-}
+    if (KEY) localStorage.setItem("narpavi_key", KEY);
+    if (sessionStorage.getItem("narpavi_unlocked") === "1") {
+      document.getElementById("lockScreen").style.display = "none";
+      renderAll(); syncAll();
+    }
 
-function showTab(name, btn){
-  ["money","rems","diet","family","proj"].forEach(t => document.getElementById("tab-"+t).classList.add("hidden"));
-  document.getElementById("tab-"+name).classList.remove("hidden");
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-}
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(window.__t); window.__t = setTimeout(()=>t.style.display="none",2400);
+    }
+    function unlockApp(){
+      if (document.getElementById("pinInput").value === PIN) {
+        sessionStorage.setItem("narpavi_unlocked","1");
+        document.getElementById("lockScreen").style.display = "none";
+        renderAll(); syncAll();
+      } else toast("Wrong PIN");
+    }
+    function lockNow(){ sessionStorage.removeItem("narpavi_unlocked"); location.reload(); }
+    function openTab(name){
+      document.querySelectorAll(".tab").forEach(s=>s.classList.remove("active"));
+      document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+      document.getElementById("tab-"+name).classList.add("active");
+      document.querySelector(`.nav button[data-tab="${name}"]`).classList.add("active");
+    }
+    function setCat(c){
+      document.getElementById("tCat").value = c;
+      document.querySelectorAll("#quickCats .chip").forEach(el=>el.classList.toggle("active",el.textContent.includes(c)));
+    }
+    function setMeal(name,kcal,prot){
+      document.getElementById("mFood").value = name;
+      document.getElementById("mKcal").value = kcal;
+      document.getElementById("mProtein").value = prot;
+    }
 
-function renderFoods(){
-  const sel = document.getElementById("mFood");
-  sel.innerHTML = FOODS.map(x => `<option value="${x.name}">${x.name} (P:${x.p}g)</option>`).join("");
-  document.getElementById("foodGrid").innerHTML = FOODS.map(x => `
-    <div class="food-card" style="background:${x.bg};border-color:${x.c};">
-      <div style="font-weight:800;font-size:15px;">${x.name}</div>
-      <div style="margin:5px 0;">
-        <span class="badge">P: ${x.p}g</span>
-        <span class="badge">F: ${x.f}g</span>
-        <span class="badge">${x.k} kcal</span>
-      </div>
-      <div style="font-size:12px;color:#1e293b;">${x.note}</div>
-    </div>
-  `).join("");
-}
+    async function syncAll(){
+      const st = document.getElementById("syncStatus");
+      if (!API_URL) { st.textContent = "Set API_URL"; renderAll(); return; }
+      st.textContent = "Syncing...";
+      try {
+        const res = await fetch(`${API_URL}?key=${encodeURIComponent(KEY)}`);
+        const data = await res.json();
+        state = data;
+        localStorage.setItem("narpavi_cache", JSON.stringify(state));
+        st.textContent = "Synced ✓";
+        renderAll();
+      } catch(e){
+        st.textContent = "Offline cache";
+        renderAll();
+      }
+    }
 
-async function loadData(){
-  document.getElementById("syncStatus").innerText = "Syncing...";
-  try {
-    const res = await fetch(`${API_URL}?key=${encodeURIComponent(urlKey)}`);
-    const data = await res.json();
-    if(!data.ok){ alert(data.error || "Unauthorized"); return; }
-    DB = data;
-    renderAll();
-    document.getElementById("syncStatus").innerText = "Synced ✓";
-  } catch(e){
-    document.getElementById("syncStatus").innerText = "Check API URL";
-  }
-}
+    async function postAction(payload){
+      if (!API_URL) { toast("API_URL missing"); return; }
+      try {
+        await fetch(API_URL, {
+          method:"POST", mode:"no-cors",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({...payload, key:KEY})
+        });
+        toast("Saved ✓");
+        setTimeout(syncAll, 900);
+      } catch(e){ toast("Sync error"); }
+    }
 
-async function postAction(payload){
-  const res = await fetch(API_URL, {
-    method:"POST",
-    body: JSON.stringify({ ...payload, key: urlKey })
-  });
-  const data = await res.json();
-  if(!data.ok) alert(data.error || "Save failed");
-  else loadData();
-}
+    function saveTxn(){
+      const amt = Number(tAmt.value || 0);
+      if (!amt) return toast("Enter amount");
+      postAction({action:"add_transaction",date:tDate.value,type:tType.value,category:tCat.value||"General",amount:amt,note:tNote.value});
+      tAmt.value=""; tNote.value="";
+    }
+    function deleteTxn(rowOrId){
+      postAction({action:"delete_transaction",id:rowOrId});
+    }
+    function saveRem(){
+      if (!rTitle.value) return toast("Enter reminder");
+      postAction({action:"add_reminder",date:rDate.value,title:rTitle.value});
+      rTitle.value="";
+    }
+    function saveMeal(){
+      if (!mFood.value) return toast("Enter food");
+      postAction({action:"add_meal",date:mDate.value,meal:mSlot.value,food:mFood.value,kcal:Number(mKcal.value||0),protein:Number(mProtein.value||0)});
+      mFood.value=""; mKcal.value=""; mProtein.value="";
+    }
+    function saveFamily(){
+      if (!fName.value) return toast("Enter name");
+      postAction({action:"add_family",name:fName.value,blood:fGroup.value,age:fAge.value,note:fNote.value});
+      fName.value=""; fGroup.value=""; fAge.value=""; fNote.value="";
+    }
+    function saveProj(){
+      if (!pProp.value) return toast("Enter property");
+      postAction({action:"add_project_rent",property:pProp.value,stage:pStage.value,amount:Number(pAmt.value||0),status:pStatus.value});
+      pProp.value=""; pStage.value=""; pAmt.value=""; pStatus.value="";
+    }
 
-function num(v){ return Number(String(v||0).replace(/[₹,%\s]/g,"")) || 0; }
+    function renderAll(){
+      const txns = state.transactions || [];
+      const rems = state.reminders || [];
+      const meals = state.meals || [];
+      const fam = state.family || [];
+      const projs = state.projects || [];
 
-function renderAll(){
-  let inc=0, exp=0;
-  (DB.transactions||[]).forEach(r => {
-    const t = String(r.Type||"").toLowerCase();
-    if(t==="income") inc += num(r.Amount);
-    if(t==="expense") exp += num(r.Amount);
-  });
-  document.getElementById("kInc").innerText = "₹" + inc.toLocaleString("en-IN");
-  document.getElementById("kExp").innerText = "₹" + exp.toLocaleString("en-IN");
-  document.getElementById("kNet").innerText = "₹" + (inc-exp).toLocaleString("en-IN");
-  document.getElementById("kRem").innerText = (DB.reminders||[]).length;
+      const inc = txns.filter(x=>x.type==="Income").reduce((s,x)=>s+Number(x.amount||0),0);
+      const exp = txns.filter(x=>x.type!=="Income").reduce((s,x)=>s+Number(x.amount||0),0);
+      kpiInc.textContent = "₹"+inc.toLocaleString("en-IN");
+      kpiExp.textContent = "₹"+exp.toLocaleString("en-IN");
+      kpiBal.textContent = "₹"+(inc-exp).toLocaleString("en-IN");
+      kpiRem.textContent = rems.length;
 
-  document.getElementById("txnTable").innerHTML =
-    "<tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th></tr>" +
-    (DB.transactions||[]).slice(-15).reverse().map(r =>
-      `<tr><td>${String(r.Date||"").slice(0,10)}</td><td>${r.Type||""}</td><td>${r.Category||""}</td><td><b>₹${num(r.Amount)}</b></td></tr>`
-    ).join("");
+      const pct = inc ? Math.min(100, Math.round((exp/inc)*100)) : 0;
+      spendPct.textContent = pct+"%";
+      spendBar.style.width = pct+"%";
 
-  const today = new Date().setHours(0,0,0,0);
-  document.getElementById("remList").innerHTML = (DB.reminders||[]).map(r => {
-    const d = new Date(r.Due_Date).setHours(0,0,0,0);
-    const over = !isNaN(d) && d < today;
-    return `<div class="rem-item ${over?'rem-over':''}">
-      <b>${r.Title}</b> (${r.Category}) — <b>₹${num(r.Expected_Amount)}</b><br>
-      <small>Due: ${String(r.Due_Date||"").slice(0,10)} | ${r.Status||"Pending"} ${over?"• Overdue":""}</small>
-    </div>`;
-  }).join("");
+      renderTxns();
 
-  const fams = [{ Name:"Self (Ganesh)", Height_cm:170, Weight_kg:70, Activity_Level:"Moderate Walk" }, ...(DB.family||[])];
-  document.getElementById("famTable").innerHTML =
-    "<tr><th>Name</th><th>Wt</th><th>Protein</th><th>Water</th><th>Steps</th></tr>" +
-    fams.map(m => {
-      const w = num(m.Weight_kg) || 65;
-      const mult = m.Activity_Level==="Active / Workout"?1.4:(m.Activity_Level==="Light / Desk"?0.9:1.1);
-      const steps = m.Activity_Level==="Active / Workout"?11000:(m.Activity_Level==="Light / Desk"?7000:9000);
-      return `<tr><td><b>${m.Name}</b></td><td>${w}kg</td><td>${(w*mult).toFixed(0)}g</td><td>${(w*0.033).toFixed(1)}L</td><td>${steps}</td></tr>`;
-    }).join("");
+      remBody.innerHTML = rems.slice(0,20).map(r=>`<tr><td>${r.date||""}</td><td>${r.title||r.note||""}</td></tr>`).join("") || `<tr><td colspan="2">No reminders</td></tr>`;
+      famBody.innerHTML = fam.map(f=>`<tr><td>${f.name||""}</td><td>${f.blood||""}</td><td>${f.note||f.activity||""}</td></tr>`).join("") || `<tr><td colspan="3">No members</td></tr>`;
+      projBody.innerHTML = projs.map(p=>`<tr><td>${p.property||""}</td><td>${p.stage||""}</td><td>₹${Number(p.amount||0).toLocaleString("en-IN")}</td><td>${p.status||""}</td></tr>`).join("") || `<tr><td colspan="4">No entries</td></tr>`;
 
-  document.getElementById("projTable").innerHTML =
-    "<tr><th>Date</th><th>Type</th><th>Property</th><th>Amount</th><th>Status</th></tr>" +
-    (DB.projects||[]).slice().reverse().map(p =>
-      `<tr><td>${String(p.Date||"").slice(0,10)}</td><td>${p.Module_Type}</td><td>${p.Project_Or_Property}</td><td>₹${num(p.Amount)}</td><td>${p.Status}</td></tr>`
-    ).join("");
-}
+      const loggedDays = new Set(meals.map(m=>String(m.date||"").slice(-2).replace(/^0/,"")));
+      calGrid.innerHTML = Array.from({length:31},(_,i)=>{
+        const d = String(i+1);
+        return `<div class="day ${loggedDays.has(d)?"hit":""}">${d}</div>`;
+      }).join("");
+    }
 
-function saveTxn(){
-  postAction({
-    action:"add_transaction",
-    date:tDate.value, type:tType.value, category:tCat.value || "Other",
-    amount:tAmt.value, note:tNote.value
-  });
-  tAmt.value=""; tNote.value="";
-}
-function saveRem(){
-  postAction({
-    action:"add_reminder",
-    title:rTitle.value, type:"Expense", category:rCat.value,
-    amount:rAmt.value, due_date:rDue.value, frequency:rFreq.value
-  });
-  rTitle.value=""; rAmt.value="";
-}
-function saveMeal(){
-  const food = FOODS.find(x => x.name === mFood.value) || FOODS[0];
-  const g = num(mQty.value) || 100;
-  const f = g / 100;
-  const members = mAll.checked ? ["Self (Ganesh)", ...(DB.family||[]).map(x => x.Name)] : ["Self (Ganesh)"];
-  postAction({
-    action:"add_meal",
-    date:mDate.value, meal:mSlot.value, food:food.name, grams:g,
-    protein:(food.p*f).toFixed(1), fiber:(food.f*f).toFixed(1), kcal:(food.k*f).toFixed(0),
-    members
-  });
-}
-function saveFamily(){
-  postAction({
-    action:"add_family",
-    name:fName.value, age:fAge.value, height:fHt.value, weight:fWt.value, activity:fAct.value
-  });
-  fName.value="";
-}
-function saveProj(){
-  postAction({
-    action:"add_project_rent",
-    date:pDate.value, module:pMod.value, property:pProp.value,
-    stage:pStage.value, amount:pAmt.value, status:pStatus.value, notes:pNotes.value
-  });
-  pProp.value=""; pStage.value=""; pAmt.value=""; pNotes.value="";
-}
-</script>
+    function renderTxns(){
+      const q = (tSearch.value||"").toLowerCase();
+      const txns = (state.transactions||[]).filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+      txnBody.innerHTML = txns.slice(0,25).map((x,idx)=>{
+        const isIn = x.type==="Income";
+        return `<tr>
+          <td>${x.date||""}</td>
+          <td><span class="pill ${isIn?"in":"ex"}">${x.type||"Expense"}</span></td>
+          <td>${x.category||""}</td>
+          <td>₹${Number(x.amount||0).toLocaleString("en-IN")}</td>
+          <td><button class="btn btn-danger" style="padding:5px 8px;font-size:.75rem" onclick="deleteTxn('${x.id||idx}')">Del</button></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="5">No transactions</td></tr>`;
+    }
+  </script>
 </body>
 </html>
