@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narpavi Money & Life Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f59e0b" />
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; }
+    * { box-sizing:border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding-bottom:76px; }
+    .hero { background:linear-gradient(90deg,#f59e0b,#facc15,#10b981); padding:16px; border-radius:0 0 18px 18px; }
+    .hero h1 { margin:0; font-size:20px; }
+    .wrap { padding:14px; max-width:980px; margin:auto; }
+    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    @media(min-width:700px){ .kpis{ grid-template-columns:repeat(4,1fr);} }
+    .kpi { padding:12px; border-radius:12px; font-weight:800; border-left:5px solid; }
+    .k-inc { background:#dcfce7; border-color:#16a34a; color:#052e16; }
+    .k-exp { background:#fee2e2; border-color:#dc2626; color:#450a0a; }
+    .k-net { background:#dbeafe; border-color:#2563eb; color:#172554; }
+    .k-rem { background:#fef3c7; border-color:#d97706; color:#451a03; }
+    .kpi small { display:block; font-size:11px; opacity:.85; }
+    .kpi span { font-size:18px; }
+    .card { background:var(--card); border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+    .tabs { position:fixed; bottom:0; left:0; right:0; background:#0f172a; display:flex; justify-content:space-around; padding:8px 4px; z-index:99; }
+    .tabs button { background:none; border:none; color:#cbd5e1; font-size:11px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; }
+    .tabs button.active { color:#facc15; }
+    input, select { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px; margin:4px 0 10px; font-size:14px; }
+    .btn { background:#0f172a; color:#fff; border:none; padding:11px 16px; border-radius:10px; font-weight:700; width:100%; cursor:pointer; }
+    .btn-amber { background:#f59e0b; color:#0f172a; }
+    .rem-item { padding:10px 12px; border-radius:10px; margin-bottom:8px; border-left:5px solid #16a34a; background:#f0fdf4; font-size:13px; }
+    .rem-over { border-color:#dc2626; background:#fef2f2; }
+    .grid2 { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media(min-width:700px){ .grid2{ grid-template-columns:1fr 1fr;} }
+    .food-card { border:2px solid; border-radius:12px; padding:10px; font-size:13px; }
+    .badge { background:#fff; padding:2px 7px; border-radius:6px; font-weight:700; font-size:11px; margin-right:4px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:7px 6px; border-bottom:1px solid #e2e8f0; }
+    .hidden { display:none !important; }
+    #lockScreen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; }
+  </style>
+</head>
+<body>
+
+<div id="lockScreen">
+  <div class="card" style="max-width:360px;width:100%;color:#0f172a;text-align:center;">
+    <h2>🔐 Narpavi Hub</h2>
+    <p style="font-size:13px;color:#475569;">Enter your PIN to unlock</p>
+    <input id="pinInput" type="password" placeholder="Enter 1234" />
+    <button class="btn btn-amber" onclick="unlock()">Unlock App</button>
+    <p id="lockErr" style="color:#dc2626;font-size:12px;"></p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="hero">
+    <h1>💰 Narpavi Money & Life Hub</h1>
+    <div style="font-size:12px;font-weight:600;display:flex;justify-content:space-between;margin-top:4px;">
+      <span id="syncStatus">Live Google Sheet Sync</span>
+      <span onclick="loadData()" style="cursor:pointer;text-decoration:underline;">🔄 Sync Now</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi k-inc"><small>INCOME</small><span id="kInc">₹0</span></div>
+      <div class="kpi k-exp"><small>EXPENSE</small><span id="kExp">₹0</span></div>
+      <div class="kpi k-net"><small>BALANCE</small><span id="kNet">₹0</span></div>
+      <div class="kpi k-rem"><small>REMINDERS</small><span id="kRem">0</span></div>
+    </div>
+
+    <!-- MONEY -->
+    <div id="tab-money">
+      <div class="card">
+        <h3>➕ Add Transaction</h3>
+        <div class="grid2">
+          <input id="tDate" type="date" />
+          <select id="tType"><option>Expense</option><option>Income</option><option>Transfer</option></select>
+          <input id="tCat" placeholder="Category (EB bill, Grocery, Rent...)" />
+          <input id="tAmt" type="number" placeholder="Amount ₹" />
+        </div>
+        <input id="tNote" placeholder="Sub Note / Description" />
+        <button class="btn btn-amber" onclick="saveTxn()">💾 Save Transaction</button>
+      </div>
+      <div class="card">
+        <h3>📋 Recent Transactions</h3>
+        <div style="overflow-x:auto;"><table id="txnTable"></table></div>
+      </div>
+    </div>
+
+    <!-- REMINDERS -->
+    <div id="tab-rems" class="hidden">
+      <div class="card">
+        <h3>🔔 Add Reminder</h3>
+        <input id="rTitle" placeholder="Title (Recharge, Tax, Birthday...)" />
+        <div class="grid2">
+          <select id="rCat"><option>Recharge</option><option>Taxes</option><option>Birthday</option><option>EB bill</option><option>Gold seetu</option><option>Trichy shop rent</option><option>Health & Diet</option></select>
+          <input id="rAmt" type="number" placeholder="Amount ₹ (optional)" />
+          <input id="rDue" type="date" />
+          <select id="rFreq"><option>Monthly</option><option>Yearly</option><option>Daily</option><option>One-Time</option></select>
+        </div>
+        <button class="btn" onclick="saveRem()">💾 Save Reminder</button>
+      </div>
+      <div class="card">
+        <h3>📌 Active Reminders</h3>
+        <div id="remList"></div>
+      </div>
+    </div>
+
+    <!-- DIET -->
+    <div id="tab-diet" class="hidden">
+      <div class="card">
+        <h3>🍽️ Log Morning / Lunch / Dinner</h3>
+        <div class="grid2">
+          <input id="mDate" type="date" />
+          <select id="mSlot"><option>Morning</option><option>Lunch</option><option>Dinner</option></select>
+          <select id="mFood"></select>
+          <input id="mQty" type="number" value="150" placeholder="Grams" />
+        </div>
+        <label style="font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+          <input id="mAll" type="checkbox" style="width:auto;margin:0;" checked /> Same Food & Qty for ALL Family Members
+        </label>
+        <button class="btn btn-amber" onclick="saveMeal()">💾 Save Meal</button>
+      </div>
+      <div class="card">
+        <h3>🥗 TN Vegetables & Non-Veg (Per 100g)</h3>
+        <div id="foodGrid" class="grid2"></div>
+      </div>
+    </div>
+
+    <!-- FAMILY -->
+    <div id="tab-family" class="hidden">
+      <div class="card">
+        <h3>👨‍👩‍👧‍👦 Add Family Member</h3>
+        <input id="fName" placeholder="Name (e.g., Priya, Amma)" />
+        <div class="grid2">
+          <input id="fAge" type="number" placeholder="Age" value="30" />
+          <input id="fHt" type="number" placeholder="Height (cm)" value="165" />
+          <input id="fWt" type="number" placeholder="Weight (kg)" value="65" />
+          <select id="fAct"><option>Light / Desk</option><option selected>Moderate Walk</option><option>Active / Workout</option></select>
+        </div>
+        <button class="btn" onclick="saveFamily()">💾 Save Member</button>
+      </div>
+      <div class="card">
+        <h3>🎯 Daily Targets</h3>
+        <div style="overflow-x:auto;"><table id="famTable"></table></div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div id="tab-proj" class="hidden">
+      <div class="card">
+        <h3>🏗️ Construction & Rent Entry</h3>
+        <div class="grid2">
+          <input id="pDate" type="date" />
+          <select id="pMod"><option>Construction</option><option>Rent</option></select>
+          <input id="pProp" placeholder="Property (Trichy Shop / New House)" />
+          <input id="pStage" placeholder="Stage / Tenant Name" />
+          <input id="pAmt" type="number" placeholder="Amount ₹" />
+          <select id="pStatus"><option>Collected</option><option>Completed</option><option>In Progress</option><option>Pending</option></select>
+        </div>
+        <input id="pNotes" placeholder="Notes" />
+        <button class="btn btn-amber" onclick="saveProj()">💾 Save Entry</button>
+      </div>
+      <div class="card">
+        <h3>🧱 History</h3>
+        <div style="overflow-x:auto;"><table id="projTable"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('money',this)"><span>💸</span>Money</button>
+    <button onclick="showTab('rems',this)"><span>🔔</span>Reminders</button>
+    <button onclick="showTab('diet',this)"><span>🥗</span>Diet</button>
+    <button onclick="showTab('family',this)"><span>👨‍👩‍👧</span>Family</button>
+    <button onclick="showTab('proj',this)"><span>🏗️</span>Projects</button>
+  </div>
+</div>
+
+<script>
+const API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const PIN = "1234";
+const urlKey = new URLSearchParams(location.search).get("key") || "narpavi2026";
+let DB = { transactions:[], reminders:[], family:[], meals:[], projects:[] };
+
+const FOODS = [
+  { name:"Murungai Keerai", p:6.4, f:8.2, k:67, bg:"#dcfce7", c:"#15803d", note:"Iron, calcium & fiber rich TN greens" },
+  { name:"Pachai Pattani", p:7.3, f:6.3, k:81, bg:"#d1fae5", c:"#047857", note:"Strong plant protein & fiber" },
+  { name:"Agathi Keerai", p:8.0, f:8.6, k:71, bg:"#ecfdf5", c:"#059669", note:"Traditional high-protein greens" },
+  { name:"Avarakkai / Beans", p:3.6, f:4.8, k:40, bg:"#f0fdf4", c:"#16a34a", note:"Great fiber for daily poriyal" },
+  { name:"Vendakkai (Okra)", p:2.1, f:3.2, k:30, bg:"#fef9c3", c:"#ca8a04", note:"Light fiber-rich fry/poriyal" },
+  { name:"Chicken Breast", p:31.0, f:0.0, k:165, bg:"#fee2e2", c:"#dc2626", note:"Leanest high-protein non-veg" },
+  { name:"Fish (Vanjaram/Rohu)", p:21.5, f:0.0, k:135, bg:"#e0f2fe", c:"#0284c7", note:"Protein + omega-3 fatty acids" },
+  { name:"Whole Egg (2 eggs)", p:13.0, f:0.0, k:155, bg:"#fef3c7", c:"#d97706", note:"Easy complete daily protein" },
+  { name:"Cooked Rice", p:2.7, f:0.4, k:130, bg:"#fefce8", c:"#eab308", note:"Pair with dal & veggies" },
+  { name:"Chapati / Phulka", p:8.5, f:3.8, k:240, bg:"#ffedd5", c:"#c2410c", note:"Higher fiber & protein" }
+];
+
+document.getElementById("tDate").valueAsDate = new Date();
+document.getElementById("rDue").valueAsDate = new Date();
+document.getElementById("mDate").valueAsDate = new Date();
+document.getElementById("pDate").valueAsDate = new Date();
+
+function unlock(){
+  if(document.getElementById("pinInput").value.trim() === PIN){
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    renderFoods();
+    loadData();
+  } else {
+    document.getElementById("lockErr").innerText = "Wrong PIN. Try 1234.";
+  }
+}
+
+function showTab(name, btn){
+  ["money","rems","diet","family","proj"].forEach(t => document.getElementById("tab-"+t).classList.add("hidden"));
+  document.getElementById("tab-"+name).classList.remove("hidden");
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function renderFoods(){
+  const sel = document.getElementById("mFood");
+  sel.innerHTML = FOODS.map(x => `<option value="${x.name}">${x.name} (P:${x.p}g)</option>`).join("");
+  document.getElementById("foodGrid").innerHTML = FOODS.map(x => `
+    <div class="food-card" style="background:${x.bg};border-color:${x.c};">
+      <div style="font-weight:800;font-size:15px;">${x.name}</div>
+      <div style="margin:5px 0;">
+        <span class="badge">P: ${x.p}g</span>
+        <span class="badge">F: ${x.f}g</span>
+        <span class="badge">${x.k} kcal</span>
+      </div>
+      <div style="font-size:12px;color:#1e293b;">${x.note}</div>
+    </div>
+  `).join("");
+}
+
+async function loadData(){
+  document.getElementById("syncStatus").innerText = "Syncing...";
+  try {
+    const res = await fetch(`${API_URL}?key=${encodeURIComponent(urlKey)}`);
+    const data = await res.json();
+    if(!data.ok){ alert(data.error || "Unauthorized"); return; }
+    DB = data;
+    renderAll();
+    document.getElementById("syncStatus").innerText = "Synced ✓";
+  } catch(e){
+    document.getElementById("syncStatus").innerText = "Check API URL";
+  }
+}
+
+async function postAction(payload){
+  const res = await fetch(API_URL, {
+    method:"POST",
+    body: JSON.stringify({ ...payload, key: urlKey })
+  });
+  const data = await res.json();
+  if(!data.ok) alert(data.error || "Save failed");
+  else loadData();
+}
+
+function num(v){ return Number(String(v||0).replace(/[₹,%\s]/g,"")) || 0; }
+
+function renderAll(){
+  let inc=0, exp=0;
+  (DB.transactions||[]).forEach(r => {
+    const t = String(r.Type||"").toLowerCase();
+    if(t==="income") inc += num(r.Amount);
+    if(t==="expense") exp += num(r.Amount);
+  });
+  document.getElementById("kInc").innerText = "₹" + inc.toLocaleString("en-IN");
+  document.getElementById("kExp").innerText = "₹" + exp.toLocaleString("en-IN");
+  document.getElementById("kNet").innerText = "₹" + (inc-exp).toLocaleString("en-IN");
+  document.getElementById("kRem").innerText = (DB.reminders||[]).length;
+
+  document.getElementById("txnTable").innerHTML =
+    "<tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th></tr>" +
+    (DB.transactions||[]).slice(-15).reverse().map(r =>
+      `<tr><td>${String(r.Date||"").slice(0,10)}</td><td>${r.Type||""}</td><td>${r.Category||""}</td><td><b>₹${num(r.Amount)}</b></td></tr>`
+    ).join("");
+
+  const today = new Date().setHours(0,0,0,0);
+  document.getElementById("remList").innerHTML = (DB.reminders||[]).map(r => {
+    const d = new Date(r.Due_Date).setHours(0,0,0,0);
+    const over = !isNaN(d) && d < today;
+    return `<div class="rem-item ${over?'rem-over':''}">
+      <b>${r.Title}</b> (${r.Category}) — <b>₹${num(r.Expected_Amount)}</b><br>
+      <small>Due: ${String(r.Due_Date||"").slice(0,10)} | ${r.Status||"Pending"} ${over?"• Overdue":""}</small>
+    </div>`;
+  }).join("");
+
+  const fams = [{ Name:"Self (Ganesh)", Height_cm:170, Weight_kg:70, Activity_Level:"Moderate Walk" }, ...(DB.family||[])];
+  document.getElementById("famTable").innerHTML =
+    "<tr><th>Name</th><th>Wt</th><th>Protein</th><th>Water</th><th>Steps</th></tr>" +
+    fams.map(m => {
+      const w = num(m.Weight_kg) || 65;
+      const mult = m.Activity_Level==="Active / Workout"?1.4:(m.Activity_Level==="Light / Desk"?0.9:1.1);
+      const steps = m.Activity_Level==="Active / Workout"?11000:(m.Activity_Level==="Light / Desk"?7000:9000);
+      return `<tr><td><b>${m.Name}</b></td><td>${w}kg</td><td>${(w*mult).toFixed(0)}g</td><td>${(w*0.033).toFixed(1)}L</td><td>${steps}</td></tr>`;
+    }).join("");
+
+  document.getElementById("projTable").innerHTML =
+    "<tr><th>Date</th><th>Type</th><th>Property</th><th>Amount</th><th>Status</th></tr>" +
+    (DB.projects||[]).slice().reverse().map(p =>
+      `<tr><td>${String(p.Date||"").slice(0,10)}</td><td>${p.Module_Type}</td><td>${p.Project_Or_Property}</td><td>₹${num(p.Amount)}</td><td>${p.Status}</td></tr>`
+    ).join("");
+}
+
+function saveTxn(){
+  postAction({
+    action:"add_transaction",
+    date:tDate.value, type:tType.value, category:tCat.value || "Other",
+    amount:tAmt.value, note:tNote.value
+  });
+  tAmt.value=""; tNote.value="";
+}
+function saveRem(){
+  postAction({
+    action:"add_reminder",
+    title:rTitle.value, type:"Expense", category:rCat.value,
+    amount:rAmt.value, due_date:rDue.value, frequency:rFreq.value
+  });
+  rTitle.value=""; rAmt.value="";
+}
+function saveMeal(){
+  const food = FOODS.find(x => x.name === mFood.value) || FOODS[0];
+  const g = num(mQty.value) || 100;
+  const f = g / 100;
+  const members = mAll.checked ? ["Self (Ganesh)", ...(DB.family||[]).map(x => x.Name)] : ["Self (Ganesh)"];
+  postAction({
+    action:"add_meal",
+    date:mDate.value, meal:mSlot.value, food:food.name, grams:g,
+    protein:(food.p*f).toFixed(1), fiber:(food.f*f).toFixed(1), kcal:(food.k*f).toFixed(0),
+    members
+  });
+}
+function saveFamily(){
+  postAction({
+    action:"add_family",
+    name:fName.value, age:fAge.value, height:fHt.value, weight:fWt.value, activity:fAct.value
+  });
+  fName.value="";
+}
+function saveProj(){
+  postAction({
+    action:"add_project_rent",
+    date:pDate.value, module:pMod.value, property:pProp.value,
+    stage:pStage.value, amount:pAmt.value, status:pStatus.value, notes:pNotes.value
+  });
+  pProp.value=""; pStage.value=""; pAmt.value=""; pNotes.value="";
+}
+</script>
+</body>
+</html>
