@@ -3,109 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Narpavi Money & Life Hub</title>
+  <title>Narpavi Money & Life Hub v3.0</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#f59e0b" />
+  <meta name="theme-color" content="#ec4899" />
   <style>
     :root{
-      --bg:#0b1120;--card:#ffffff;--ink:#0f172a;--muted:#64748b;
-      --g1:#f59e0b;--g2:#10b981;--g3:#06b6d4;--accent:#6366f1;--danger:#ef4444;
-      --r:18px;--shadow:0 12px 30px rgba(15,23,42,.12);
+      --bg:#070b14;--card:#ffffff;--ink:#0f172a;--muted:#64748b;
+      --pink:#ec4899;--amber:#f59e0b;--emerald:#10b981;--cyan:#06b6d4;--indigo:#6366f1;
+      --danger:#ef4444;--r:20px;--shadow:0 14px 34px rgba(2,6,23,.18);
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{
       margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      background:radial-gradient(circle at 15% 0%,#1e293b 0%,var(--bg) 55%);
-      color:var(--ink);min-height:100vh;padding-bottom:92px;
+      background:
+        radial-gradient(circle at 10% 0%,rgba(236,72,153,.28),transparent 42%),
+        radial-gradient(circle at 90% 10%,rgba(6,182,212,.25),transparent 45%),
+        var(--bg);
+      color:var(--ink);min-height:100vh;padding-bottom:98px;
     }
     .lock{
       position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;
-      background:linear-gradient(135deg,#0f172a,#1e1b4b);
+      background:linear-gradient(135deg,#090d16,#1e1b4b);
     }
     .lock-box{
-      width:100%;max-width:360px;background:#fff;border-radius:24px;padding:28px;
-      text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.45);
+      width:100%;max-width:360px;background:#fff;border-radius:26px;padding:28px;
+      text-align:center;box-shadow:0 28px 65px rgba(0,0,0,.5);
     }
+    .wrap{max-width:1020px;margin:0 auto;padding:0 12px}
     .hero{
-      margin:12px;padding:18px 20px;border-radius:24px;color:#fff;
-      background:linear-gradient(120deg,#f59e0b 0%,#ec4899 48%,#6366f1 100%);
-      box-shadow:0 16px 35px rgba(236,72,153,.25);
-      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      margin:12px 0;padding:18px 20px;border-radius:26px;color:#fff;
+      background:linear-gradient(125deg,#f59e0b 0%,#ec4899 52%,#6366f1 100%);
+      box-shadow:0 18px 40px rgba(236,72,153,.28);
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
     }
-    .hero h1{margin:0;font-size:1.2rem;letter-spacing:.2px}
-    .status{font-size:.82rem;opacity:.95;margin-top:4px;display:flex;align-items:center;gap:6px}
+    .hero h1{margin:0;font-size:1.22rem;letter-spacing:.2px}
+    .status{font-size:.82rem;opacity:.96;margin-top:4px}
+    .moti{
+      background:linear-gradient(90deg,#ecfeff,#fef3c7,#fce7f3);
+      border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:12px 16px;
+      margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;
+      font-size:.9rem;font-weight:600;color:#0f172a;
+    }
     .btn{
       border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;
-      background:#0f172a;color:#fff;font-size:.86rem;transition:.15s transform;
+      background:#0f172a;color:#fff;font-size:.85rem;transition:.15s transform;
     }
     .btn:active{transform:scale(.97)}
-    .btn-grad{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff}
+    .btn-grad{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
+    .btn-mint{background:linear-gradient(90deg,#10b981,#06b6d4);color:#fff}
     .btn-soft{background:#f1f5f9;color:#0f172a}
     .btn-danger{background:#fee2e2;color:#b91c1c}
-    .wrap{max-width:980px;margin:0 auto;padding:0 12px}
     .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-    @media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
     .kpi{
-      background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);
-      border-left:5px solid var(--accent);
+      background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);
+      position:relative;overflow:hidden;
     }
-    .kpi:nth-child(1){border-color:#10b981}
-    .kpi:nth-child(2){border-color:#ef4444}
-    .kpi:nth-child(3){border-color:#3b82f6}
-    .kpi:nth-child(4){border-color:#f59e0b}
-    .kpi small{color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase}
-    .kpi b{display:block;font-size:1.28rem;margin-top:4px}
+    .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px}
+    .kpi.inc::before{background:var(--emerald)}
+    .kpi.exp::before{background:var(--danger)}
+    .kpi.bal::before{background:var(--indigo)}
+    .kpi.rem::before{background:var(--amber)}
+    .kpi small{color:var(--muted);font-weight:800;font-size:.7rem;text-transform:uppercase;letter-spacing:.4px}
+    .kpi b{display:block;font-size:1.32rem;margin-top:4px}
     .card{
-      background:var(--card);border-radius:22px;padding:18px;margin:12px 0;
+      background:var(--card);border-radius:24px;padding:18px;margin:12px 0;
       box-shadow:var(--shadow);
     }
-    .card h2{margin:0 0 12px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+    .card h2{margin:0 0 12px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+    @media(max-width:780px){.grid2{grid-template-columns:1fr}}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
     @media(max-width:640px){.grid{grid-template-columns:1fr}}
     input,select{
-      width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid #e2e8f0;
+      width:100%;padding:12px 13px;border-radius:13px;border:1.5px solid #e2e8f0;
       font-size:.95rem;background:#f8fafc;outline:none;
     }
-    input:focus,select:focus{border-color:#6366f1;background:#fff}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+    input:focus,select:focus{border-color:var(--pink);background:#fff}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
     .chip{
       padding:7px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;
-      font-size:.82rem;font-weight:600;cursor:pointer;
+      font-size:.8rem;font-weight:700;cursor:pointer;
     }
-    .chip.active{background:#0f172a;color:#fff;border-color:#0f172a}
-    .bar-wrap{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px}
-    .bar{height:100%;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);width:0%;transition:.35s}
+    .chip.active{background:linear-gradient(90deg,#6366f1,#ec4899);color:#fff;border-color:transparent}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+    .seg button{
+      padding:11px;border-radius:13px;border:1.5px solid #e2e8f0;background:#f8fafc;
+      font-weight:800;cursor:pointer;font-size:.9rem;
+    }
+    .seg button.active-ex{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+    .seg button.active-in{background:#dcfce7;color:#166534;border-color:#86efac}
+    .donut-box{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .cat-row{margin:8px 0}
+    .cat-meta{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:4px}
+    .track{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+    .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b);transition:.35s}
+    .report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media(max-width:640px){.report-grid{grid-template-columns:1fr}}
+    .rbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:12px}
+    .rbox small{color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase}
+    .rbox b{display:block;font-size:1.1rem;margin-top:4px}
     .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-    .day{
-      padding:8px 4px;border-radius:10px;text-align:center;font-size:.8rem;
-      background:#f1f5f9;font-weight:600;
-    }
+    .day{padding:8px 4px;border-radius:11px;text-align:center;font-size:.8rem;background:#f1f5f9;font-weight:700}
     .day.hit{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff}
-    table{width:100%;border-collapse:collapse;font-size:.88rem}
+    table{width:100%;border-collapse:collapse;font-size:.87rem}
     th,td{padding:10px 8px;border-bottom:1px solid #f1f5f9;text-align:left}
-    th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
-    .pill{padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+    th{color:var(--muted);font-size:.74rem;text-transform:uppercase}
+    .pill{padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:800}
     .in{background:#dcfce7;color:#166534}.ex{background:#fee2e2;color:#991b1b}
     .tab{display:none}.tab.active{display:block}
     .nav{
       position:fixed;left:12px;right:12px;bottom:12px;z-index:50;
-      background:rgba(15,23,42,.94);backdrop-filter:blur(12px);
-      border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
-      box-shadow:0 16px 35px rgba(0,0,0,.35);
+      background:rgba(15,23,42,.95);backdrop-filter:blur(14px);
+      border-radius:24px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+      box-shadow:0 18px 40px rgba(0,0,0,.45);
     }
     .nav button{
-      background:transparent;border:0;color:#94a3b8;padding:8px 4px;border-radius:14px;
-      font-size:.74rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;
+      background:transparent;border:0;color:#94a3b8;padding:8px 4px;border-radius:16px;
+      font-size:.73rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;
     }
     .nav button.active{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}
     .fab{
-      position:fixed;right:18px;bottom:84px;z-index:45;width:54px;height:54px;border-radius:50%;
-      border:0;color:#fff;font-size:1.5rem;cursor:pointer;
-      background:linear-gradient(135deg,#10b981,#06b6d4);box-shadow:0 12px 26px rgba(6,182,212,.45);
+      position:fixed;right:18px;bottom:88px;z-index:45;width:56px;height:56px;border-radius:50%;
+      border:0;color:#fff;font-size:1.6rem;cursor:pointer;
+      background:linear-gradient(135deg,#10b981,#06b6d4);box-shadow:0 14px 28px rgba(6,182,212,.45);
     }
     .toast{
       position:fixed;top:16px;right:16px;z-index:120;background:#0f172a;color:#fff;
-      padding:10px 14px;border-radius:12px;font-size:.85rem;display:none;
+      padding:11px 15px;border-radius:13px;font-size:.86rem;font-weight:700;display:none;
     }
   </style>
 </head>
@@ -114,9 +139,9 @@
 
   <div class="lock" id="lockScreen">
     <div class="lock-box">
-      <div style="font-size:2.2rem">🔐</div>
-      <h2 style="margin:8px 0 4px">Narpavi Hub</h2>
-      <p style="margin:0 0 14px;color:#64748b;font-size:.9rem">Enter PIN to unlock</p>
+      <div style="font-size:2.3rem">🔐</div>
+      <h2 style="margin:8px 0 4px">Narpavi Hub v3.0</h2>
+      <p style="margin:0 0 14px;color:#64748b;font-size:.9rem">Enter PIN to unlock your super-app</p>
       <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter 1234" style="text-align:center;margin-bottom:10px" />
       <button class="btn btn-grad" style="width:100%" onclick="unlockApp()">Unlock App</button>
     </div>
@@ -128,28 +153,65 @@
         <h1>✨ Narpavi Money & Life Hub</h1>
         <div class="status"><span id="syncStatus">Ready</span> • <span id="monthLabel"></span></div>
       </div>
-      <div style="display:flex;gap:8px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" onclick="syncAll()">🔄 Sync</button>
+        <button class="btn btn-mint" onclick="exportCSV()">⬇ Report</button>
         <button class="btn btn-soft" onclick="lockNow()">🔒</button>
       </div>
     </header>
 
+    <div class="moti">
+      <span id="motiText">💪 Every smart rupee saved today builds your freedom tomorrow!</span>
+      <button class="btn btn-soft" style="padding:6px 10px;font-size:.76rem" onclick="nextTip()">💡 Tip</button>
+    </div>
+
     <section class="kpis">
-      <div class="kpi"><small>Income</small><b id="kpiInc">₹0</b></div>
-      <div class="kpi"><small>Expense</small><b id="kpiExp">₹0</b></div>
-      <div class="kpi"><small>Balance</small><b id="kpiBal">₹0</b></div>
-      <div class="kpi"><small>Reminders</small><b id="kpiRem">0</b></div>
+      <div class="kpi inc"><small>Income</small><b id="kpiInc">₹0</b></div>
+      <div class="kpi exp"><small>Expense</small><b id="kpiExp">₹0</b></div>
+      <div class="kpi bal"><small>Balance</small><b id="kpiBal">₹0</b></div>
+      <div class="kpi rem"><small>Reminders</small><b id="kpiRem">0</b></div>
     </section>
 
     <!-- MONEY TAB -->
     <section id="tab-money" class="tab active">
-      <div class="card">
-        <h2>Spend vs Income Meter <span id="spendPct" style="font-size:.85rem;color:#64748b">0%</span></h2>
-        <div class="bar-wrap"><div class="bar" id="spendBar"></div></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>📊 Visual Cashflow Chart</h2>
+          <div class="donut-box">
+            <svg width="118" height="118" viewBox="0 0 118 118">
+              <circle cx="59" cy="59" r="44" fill="none" stroke="#e2e8f0" stroke-width="16" />
+              <circle id="donutRing" cx="59" cy="59" r="44" fill="none" stroke="#ec4899" stroke-width="16"
+                stroke-linecap="round" transform="rotate(-90 59 59)" stroke-dasharray="0 277" />
+            </svg>
+            <div style="flex:1;min-width:170px">
+              <div style="font-size:.82rem;color:#64748b">Savings Rate</div>
+              <div id="savRate" style="font-size:1.5rem;font-weight:900;color:#10b981">0%</div>
+              <div id="chartCaption" style="font-size:.82rem;color:#475569;margin-top:4px">Expense vs Income</div>
+            </div>
+          </div>
+          <div id="catBars" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>📑 Quick Report Summary</h2>
+          <div class="report-grid">
+            <div class="rbox"><small>Avg / Day</small><b id="repAvg">₹0</b></div>
+            <div class="rbox"><small>Top Spend</small><b id="repTop">—</b></div>
+            <div class="rbox"><small>Entries</small><b id="repCount">0</b></div>
+          </div>
+          <div class="card" style="background:#f0fdf4;box-shadow:none;margin:12px 0 0;padding:12px">
+            <div style="font-size:.78rem;font-weight:800;color:#166534">🩺 Health Coach Tip</div>
+            <div id="healthTip" style="font-size:.86rem;color:#14532d;margin-top:4px">Drink 2.5–3L water today and take a 10-min walk after meals.</div>
+          </div>
+        </div>
       </div>
 
       <div class="card" id="txnCard">
-        <h2>➕ Add Transaction</h2>
+        <h2>⚡ Super-Easy Entry</h2>
+        <div class="seg">
+          <button id="segEx" class="active-ex" onclick="setType('Expense')">📉 Expense</button>
+          <button id="segIn" onclick="setType('Income')">📈 Income</button>
+        </div>
         <div class="chips" id="quickCats">
           <span class="chip" onclick="setCat('Grocery')">🥗 Grocery</span>
           <span class="chip" onclick="setCat('EB Bill')">⚡ EB Bill</span>
@@ -158,9 +220,15 @@
           <span class="chip" onclick="setCat('Medical')">💊 Medical</span>
           <span class="chip" onclick="setCat('Salary')">💼 Salary</span>
         </div>
+        <div class="chips">
+          <span class="chip" onclick="addAmt(100)">+₹100</span>
+          <span class="chip" onclick="addAmt(500)">+₹500</span>
+          <span class="chip" onclick="addAmt(1000)">+₹1,000</span>
+          <span class="chip" onclick="clearAmt()">Clear ₹</span>
+        </div>
         <div class="grid">
           <input type="date" id="tDate" />
-          <select id="tType"><option value="Expense">Expense</option><option value="Income">Income</option></select>
+          <select id="tType" style="display:none"><option value="Expense">Expense</option><option value="Income">Income</option></select>
           <input type="text" id="tCat" placeholder="Category (EB bill, Grocery...)" />
           <input type="number" id="tAmt" placeholder="Amount ₹" />
         </div>
@@ -171,7 +239,7 @@
       <div class="card">
         <h2>
           <span>📋 Recent Transactions</span>
-          <input id="tSearch" placeholder="Search..." oninput="renderTxns()" style="max-width:170px;padding:7px 10px;font-size:.82rem" />
+          <input id="tSearch" placeholder="Search..." oninput="renderTxns()" style="max-width:180px;padding:7px 11px;font-size:.82rem" />
         </h2>
         <div style="overflow:auto">
           <table>
@@ -194,10 +262,7 @@
       </div>
       <div class="card">
         <h2>Upcoming Reminders</h2>
-        <table>
-          <thead><tr><th>Date</th><th>Reminder</th></tr></thead>
-          <tbody id="remBody"></tbody>
-        </table>
+        <table><thead><tr><th>Date</th><th>Reminder</th></tr></thead><tbody id="remBody"></tbody></table>
       </div>
     </section>
 
@@ -206,8 +271,8 @@
       <div class="card">
         <h2>🥗 Tamil Nadu Meal Logger</h2>
         <div class="chips">
-          <span class="chip" onclick="setMeal('Idli + Sambar (250g)',320,10)">Idli + Sambar</span>
-          <span class="chip" onclick="setMeal('Rice + Sambar + Egg (350g)',560,22)">Rice + Sambar + Egg</span>
+          <span class="chip" onclick="setMeal('Idli + Sambar',320,10)">Idli + Sambar</span>
+          <span class="chip" onclick="setMeal('Rice + Sambar + Egg',560,22)">Rice + Sambar + Egg</span>
           <span class="chip" onclick="setMeal('Chicken Gravy + Chapati',540,34)">Chicken + Chapati</span>
           <span class="chip" onclick="setMeal('Curd Rice + Poriyal',410,12)">Curd Rice</span>
         </div>
@@ -263,7 +328,7 @@
     </section>
   </div>
 
-  <button class="fab" title="Quick Add" onclick="openTab('money');document.getElementById('tCat').focus()">+</button>
+  <button class="fab" title="Quick Add" onclick="openTab('money');document.getElementById('tAmt').focus()">+</button>
 
   <nav class="nav">
     <button class="active" data-tab="money" onclick="openTab('money')">💰<span>Money</span></button>
@@ -278,6 +343,19 @@
     const KEY = new URLSearchParams(location.search).get("key") || localStorage.getItem("narpavi_key") || "";
     const PIN = "1234";
 
+    const MOTIS = [
+      "💪 Small daily savings create huge peace of mind!",
+      "🌟 Tracking every rupee means you are the boss of your money.",
+      "🔥 Consistency beats perfection — keep your streak alive!"
+    ];
+    const TIPS = [
+      "💧 Drink 2.5–3L water today; keep a bottle near your desk.",
+      "🥗 Pair dal/eggs/sprouts with meals for steady energy & protein.",
+      "🚶 10-min walk after lunch helps digestion & blood sugar.",
+      "😴 Aim for 7–8 hrs sleep and avoid screens 30 mins before bed."
+    ];
+    let tipIdx = 0, motiIdx = 0;
+
     let state = JSON.parse(localStorage.getItem("narpavi_cache") || "{}");
     const today = new Date().toISOString().slice(0,10);
     ["tDate","rDate","mDate"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today;});
@@ -289,6 +367,12 @@
       renderAll(); syncAll();
     }
 
+    function nextTip(){
+      tipIdx = (tipIdx + 1) % TIPS.length;
+      motiIdx = (motiIdx + 1) % MOTIS.length;
+      document.getElementById("healthTip").textContent = TIPS[tipIdx];
+      document.getElementById("motiText").textContent = MOTIS[motiIdx];
+    }
     function toast(msg){
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
@@ -308,19 +392,21 @@
       document.getElementById("tab-"+name).classList.add("active");
       document.querySelector(`.nav button[data-tab="${name}"]`).classList.add("active");
     }
+    function setType(type){
+      tType.value = type;
+      segEx.classList.toggle("active-ex", type==="Expense");
+      segIn.classList.toggle("active-in", type==="Income");
+    }
     function setCat(c){
-      document.getElementById("tCat").value = c;
+      tCat.value = c;
       document.querySelectorAll("#quickCats .chip").forEach(el=>el.classList.toggle("active",el.textContent.includes(c)));
     }
-    function setMeal(name,kcal,prot){
-      document.getElementById("mFood").value = name;
-      document.getElementById("mKcal").value = kcal;
-      document.getElementById("mProtein").value = prot;
-    }
+    function addAmt(v){ tAmt.value = Number(tAmt.value || 0) + v; }
+    function clearAmt(){ tAmt.value = ""; }
+    function setMeal(name,kcal,prot){ mFood.value=name; mKcal.value=kcal; mProtein.value=prot; }
 
     async function syncAll(){
       const st = document.getElementById("syncStatus");
-      if (!API_URL) { st.textContent = "Set API_URL"; renderAll(); return; }
       st.textContent = "Syncing...";
       try {
         const res = await fetch(`${API_URL}?key=${encodeURIComponent(KEY)}`);
@@ -336,14 +422,13 @@
     }
 
     async function postAction(payload){
-      if (!API_URL) { toast("API_URL missing"); return; }
       try {
         await fetch(API_URL, {
           method:"POST", mode:"no-cors",
           headers:{"Content-Type":"application/json"},
           body:JSON.stringify({...payload, key:KEY})
         });
-        toast("Saved ✓");
+        toast("Saved ✓ Keep going!");
         setTimeout(syncAll, 900);
       } catch(e){ toast("Sync error"); }
     }
@@ -354,28 +439,21 @@
       postAction({action:"add_transaction",date:tDate.value,type:tType.value,category:tCat.value||"General",amount:amt,note:tNote.value});
       tAmt.value=""; tNote.value="";
     }
-    function deleteTxn(rowOrId){
-      postAction({action:"delete_transaction",id:rowOrId});
-    }
-    function saveRem(){
-      if (!rTitle.value) return toast("Enter reminder");
-      postAction({action:"add_reminder",date:rDate.value,title:rTitle.value});
-      rTitle.value="";
-    }
-    function saveMeal(){
-      if (!mFood.value) return toast("Enter food");
-      postAction({action:"add_meal",date:mDate.value,meal:mSlot.value,food:mFood.value,kcal:Number(mKcal.value||0),protein:Number(mProtein.value||0)});
-      mFood.value=""; mKcal.value=""; mProtein.value="";
-    }
-    function saveFamily(){
-      if (!fName.value) return toast("Enter name");
-      postAction({action:"add_family",name:fName.value,blood:fGroup.value,age:fAge.value,note:fNote.value});
-      fName.value=""; fGroup.value=""; fAge.value=""; fNote.value="";
-    }
-    function saveProj(){
-      if (!pProp.value) return toast("Enter property");
-      postAction({action:"add_project_rent",property:pProp.value,stage:pStage.value,amount:Number(pAmt.value||0),status:pStatus.value});
-      pProp.value=""; pStage.value=""; pAmt.value=""; pStatus.value="";
+    function deleteTxn(rowOrId){ postAction({action:"delete_transaction",id:rowOrId}); }
+    function saveRem(){ if (!rTitle.value) return toast("Enter reminder"); postAction({action:"add_reminder",date:rDate.value,title:rTitle.value}); rTitle.value=""; }
+    function saveMeal(){ if (!mFood.value) return toast("Enter food"); postAction({action:"add_meal",date:mDate.value,meal:mSlot.value,food:mFood.value,kcal:Number(mKcal.value||0),protein:Number(mProtein.value||0)}); mFood.value=""; mKcal.value=""; mProtein.value=""; }
+    function saveFamily(){ if (!fName.value) return toast("Enter name"); postAction({action:"add_family",name:fName.value,blood:fGroup.value,age:fAge.value,note:fNote.value}); fName.value=""; fGroup.value=""; fAge.value=""; fNote.value=""; }
+    function saveProj(){ if (!pProp.value) return toast("Enter property"); postAction({action:"add_project_rent",property:pProp.value,stage:pStage.value,amount:Number(pAmt.value||0),status:pStatus.value}); pProp.value=""; pStage.value=""; pAmt.value=""; pStatus.value=""; }
+
+    function exportCSV(){
+      const txns = state.transactions || [];
+      const rows = [["Date","Type","Category","Amount","Note"], ...txns.map(x=>[x.date||"",x.type||"",x.category||"",x.amount||0,x.note||""])];
+      const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+      a.download = `narpavi-report-${today}.csv`;
+      a.click();
+      toast("CSV downloaded ✓");
     }
 
     function renderAll(){
@@ -387,17 +465,40 @@
 
       const inc = txns.filter(x=>x.type==="Income").reduce((s,x)=>s+Number(x.amount||0),0);
       const exp = txns.filter(x=>x.type!=="Income").reduce((s,x)=>s+Number(x.amount||0),0);
+      const bal = inc - exp;
+
       kpiInc.textContent = "₹"+inc.toLocaleString("en-IN");
       kpiExp.textContent = "₹"+exp.toLocaleString("en-IN");
-      kpiBal.textContent = "₹"+(inc-exp).toLocaleString("en-IN");
+      kpiBal.textContent = "₹"+bal.toLocaleString("en-IN");
       kpiRem.textContent = rems.length;
 
-      const pct = inc ? Math.min(100, Math.round((exp/inc)*100)) : 0;
-      spendPct.textContent = pct+"%";
-      spendBar.style.width = pct+"%";
+      const sav = inc > 0 ? Math.max(0, Math.round((bal/inc)*100)) : 0;
+      savRate.textContent = sav + "%";
+      chartCaption.textContent = `Exp ₹${exp.toLocaleString("en-IN")} of Inc ₹${inc.toLocaleString("en-IN")}`;
+
+      const circ = 2 * Math.PI * 44;
+      const ratio = inc > 0 ? Math.min(1, exp/inc) : 0;
+      donutRing.setAttribute("stroke-dasharray", `${(ratio*circ).toFixed(1)} ${circ.toFixed(1)}`);
+
+      const byCat = {};
+      txns.filter(x=>x.type!=="Income").forEach(x=>{
+        const k = x.category || "General";
+        byCat[k] = (byCat[k] || 0) + Number(x.amount || 0);
+      });
+      const sorted = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,4);
+      const maxC = sorted[0]?.[1] || 1;
+      catBars.innerHTML = sorted.map(([k,v])=>`
+        <div class="cat-row">
+          <div class="cat-meta"><span>${k}</span><span>₹${v.toLocaleString("en-IN")}</span></div>
+          <div class="track"><div class="fill" style="width:${Math.round((v/maxC)*100)}%"></div></div>
+        </div>`).join("") || `<div style="color:#64748b;font-size:.85rem">No expense breakdown yet</div>`;
+
+      const dayNum = new Date().getDate();
+      repAvg.textContent = "₹"+Math.round(exp / Math.max(1, dayNum)).toLocaleString("en-IN");
+      repTop.textContent = sorted[0]?.[0] || "—";
+      repCount.textContent = txns.length;
 
       renderTxns();
-
       remBody.innerHTML = rems.slice(0,20).map(r=>`<tr><td>${r.date||""}</td><td>${r.title||r.note||""}</td></tr>`).join("") || `<tr><td colspan="2">No reminders</td></tr>`;
       famBody.innerHTML = fam.map(f=>`<tr><td>${f.name||""}</td><td>${f.blood||""}</td><td>${f.note||f.activity||""}</td></tr>`).join("") || `<tr><td colspan="3">No members</td></tr>`;
       projBody.innerHTML = projs.map(p=>`<tr><td>${p.property||""}</td><td>${p.stage||""}</td><td>₹${Number(p.amount||0).toLocaleString("en-IN")}</td><td>${p.status||""}</td></tr>`).join("") || `<tr><td colspan="4">No entries</td></tr>`;
