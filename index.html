@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Narpavi Money & Life Hub v3.0</title>
+  <title>Narpavi Money & Life Hub v3.1</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ec4899" />
   <style>
@@ -52,7 +52,6 @@
     .btn-grad{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
     .btn-mint{background:linear-gradient(90deg,#10b981,#06b6d4);color:#fff}
     .btn-soft{background:#f1f5f9;color:#0f172a}
-    .btn-danger{background:#fee2e2;color:#b91c1c}
     .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
     @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
     .kpi{
@@ -140,7 +139,7 @@
   <div class="lock" id="lockScreen">
     <div class="lock-box">
       <div style="font-size:2.3rem">🔐</div>
-      <h2 style="margin:8px 0 4px">Narpavi Hub v3.0</h2>
+      <h2 style="margin:8px 0 4px">Narpavi Hub v3.1</h2>
       <p style="margin:0 0 14px;color:#64748b;font-size:.9rem">Enter PIN to unlock your super-app</p>
       <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter 1234" style="text-align:center;margin-bottom:10px" />
       <button class="btn btn-grad" style="width:100%" onclick="unlockApp()">Unlock App</button>
@@ -243,7 +242,7 @@
         </h2>
         <div style="overflow:auto">
           <table>
-            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead>
+            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Account</th></tr></thead>
             <tbody id="txnBody"></tbody>
           </table>
         </div>
@@ -257,12 +256,14 @@
         <div class="grid">
           <input type="date" id="rDate" />
           <input type="text" id="rTitle" placeholder="Reminder title (EB due, LIC...)" />
+          <input type="number" id="rAmt" placeholder="Expected Amount ₹" />
+          <select id="rFreq"><option>Monthly</option><option>Weekly</option><option>Yearly</option><option>Once</option></select>
         </div>
         <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveRem()">Save Reminder</button>
       </div>
       <div class="card">
         <h2>Upcoming Reminders</h2>
-        <table><thead><tr><th>Date</th><th>Reminder</th></tr></thead><tbody id="remBody"></tbody></table>
+        <table><thead><tr><th>Due Date</th><th>Reminder</th><th>Amount</th><th>Status</th></tr></thead><tbody id="remBody"></tbody></table>
       </div>
     </section>
 
@@ -271,18 +272,19 @@
       <div class="card">
         <h2>🥗 Tamil Nadu Meal Logger</h2>
         <div class="chips">
-          <span class="chip" onclick="setMeal('Idli + Sambar',320,10)">Idli + Sambar</span>
-          <span class="chip" onclick="setMeal('Rice + Sambar + Egg',560,22)">Rice + Sambar + Egg</span>
-          <span class="chip" onclick="setMeal('Chicken Gravy + Chapati',540,34)">Chicken + Chapati</span>
-          <span class="chip" onclick="setMeal('Curd Rice + Poriyal',410,12)">Curd Rice</span>
+          <span class="chip" onclick="setMeal('Idli + Sambar',320,10,250)">Idli + Sambar</span>
+          <span class="chip" onclick="setMeal('Rice + Sambar + Egg',560,22,350)">Rice + Sambar + Egg</span>
+          <span class="chip" onclick="setMeal('Chicken Gravy + Chapati',540,34,300)">Chicken + Chapati</span>
+          <span class="chip" onclick="setMeal('Curd Rice + Poriyal',410,12,280)">Curd Rice</span>
         </div>
         <div class="grid">
           <input type="date" id="mDate" />
           <select id="mSlot"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
-          <input type="text" id="mFood" placeholder="Food name" />
+          <input type="text" id="mFood" placeholder="Food item" />
           <input type="number" id="mKcal" placeholder="Calories (kcal)" />
+          <input type="number" id="mProtein" placeholder="Protein (g)" />
+          <input type="number" id="mGrams" placeholder="Grams" />
         </div>
-        <input type="number" id="mProtein" placeholder="Protein (g)" style="margin-top:10px" />
         <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveMeal()">Log Meal</button>
       </div>
       <div class="card">
@@ -294,18 +296,18 @@
     <!-- FAMILY TAB -->
     <section id="tab-family" class="tab">
       <div class="card">
-        <h2>👨‍👩‍👧‍👦 Family & Blood Donor Hub</h2>
+        <h2>👨‍👩‍👧‍👦 Family Hub</h2>
         <div class="grid">
           <input id="fName" placeholder="Member name" />
-          <input id="fGroup" placeholder="Blood group (e.g. O+)" />
           <input id="fAge" type="number" placeholder="Age" />
-          <input id="fNote" placeholder="Last donation / Health note" />
+          <input id="fActivity" placeholder="Activity (e.g. Moderate Walk)" />
+          <input id="fNote" placeholder="Notes / Blood group" />
         </div>
         <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveFamily()">Save Member</button>
       </div>
       <div class="card">
         <h2>Members</h2>
-        <table><thead><tr><th>Name</th><th>Group</th><th>Note</th></tr></thead><tbody id="famBody"></tbody></table>
+        <table><thead><tr><th>Name</th><th>Activity</th><th>Notes</th></tr></thead><tbody id="famBody"></tbody></table>
       </div>
     </section>
 
@@ -314,10 +316,10 @@
       <div class="card">
         <h2>🏗️ Construction & Rent Projects</h2>
         <div class="grid">
-          <input id="pProp" placeholder="Property / Site name" />
-          <input id="pStage" placeholder="Stage (Rent / Slab / Paint)" />
+          <input id="pProp" placeholder="Project / Property name" />
+          <input id="pStage" placeholder="Stage / Tenant" />
           <input id="pAmt" type="number" placeholder="Amount ₹" />
-          <input id="pStatus" placeholder="Status (Paid / Pending)" />
+          <input id="pStatus" placeholder="Status (Completed / Pending)" />
         </div>
         <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveProj()">Save Project Entry</button>
       </div>
@@ -340,7 +342,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxDoy8jsUZZ3pvA-9OPbZRZGWZ-IWRZYGnrqk9VBDtuXD53_zvbesoWUQVkkTvHXNwoXw/exec";
-    const KEY = new URLSearchParams(location.search).get("key") || localStorage.getItem("narpavi_key") || "";
+    const KEY = new URLSearchParams(location.search).get("key") || localStorage.getItem("narpavi_key") || "narpavi2026";
     const PIN = "1234";
 
     const MOTIS = [
@@ -356,22 +358,48 @@
     ];
     let tipIdx = 0, motiIdx = 0;
 
+    function fmtDate(v){
+      if (!v) return "";
+      const d = new Date(v);
+      return isNaN(d) ? String(v).slice(0,10) : d.toISOString().slice(0,10);
+    }
+
     function normalizeState(raw){
       if (!raw || typeof raw !== "object") return {};
-      const txns = raw.transactions || raw.Transactions || raw.data || [];
+      const txns = raw.transactions || [];
       return {
         transactions: txns.map(x => ({
-          id: x.id || x.Transaction_ID || "",
-          date: x.date || x.Date || "",
-          type: x.type || x.Type || "Expense",
-          category: x.category || x.Category || "General",
-          amount: Number(x.amount ?? x.Amount ?? 0),
-          note: x.note || x.Sub_Note || ""
+          id: x.Transaction_ID || x.id || "",
+          date: fmtDate(x.Date || x.date),
+          type: String(x.Type || x.type || "Expense").trim(),
+          category: String(x.Category || x.category || "General").trim(),
+          amount: Number(x.Amount ?? x.amount ?? 0),
+          note: String(x.Sub_Note || x.note || "").trim(),
+          account: String(x.From_Account || x.Cashbook || "").trim()
         })),
-        reminders: raw.reminders || raw.Reminders || [],
-        meals: raw.meals || raw.Health_Log || [],
-        family: raw.family || raw.Blood_Donations || [],
-        projects: raw.projects || raw.Projects_Rent || []
+        reminders: (raw.reminders || []).map(r => ({
+          date: fmtDate(r.Due_Date || r.date),
+          title: r.Title || r.title || "",
+          amount: Number(r.Expected_Amount || r.amount || 0),
+          status: r.Status || "Pending"
+        })),
+        meals: (raw.meals || []).map(m => ({
+          date: fmtDate(m.Date || m.date),
+          food: m.Food_Item || m.food || "",
+          kcal: Number(m.Calories_kcal || m.kcal || 0),
+          protein: Number(m.Protein_g || m.protein || 0)
+        })),
+        family: (raw.family || []).map(f => ({
+          name: f.Name || f.name || "",
+          activity: f.Activity_Level || f.activity || "",
+          notes: f.Notes || f.note || ""
+        })),
+        projects: (raw.projects || []).map(p => ({
+          property: p.Project_Or_Property || p.property || "",
+          stage: p.Stage_Or_Tenant || p.stage || "",
+          amount: Number(p.Amount || p.amount || 0),
+          status: p.Status || p.status || ""
+        }))
       };
     }
 
@@ -380,7 +408,7 @@
     ["tDate","rDate","mDate"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today;});
     document.getElementById("monthLabel").textContent = new Date().toLocaleString("en-IN",{month:"short",year:"numeric"});
 
-    if (KEY) localStorage.setItem("narpavi_key", KEY);
+    localStorage.setItem("narpavi_key", KEY);
     if (sessionStorage.getItem("narpavi_unlocked") === "1") {
       document.getElementById("lockScreen").style.display = "none";
       renderAll(); syncAll();
@@ -422,7 +450,7 @@
     }
     function addAmt(v){ tAmt.value = Number(tAmt.value || 0) + v; }
     function clearAmt(){ tAmt.value = ""; }
-    function setMeal(name,kcal,prot){ mFood.value=name; mKcal.value=kcal; mProtein.value=prot; }
+    function setMeal(name,kcal,prot,grams){ mFood.value=name; mKcal.value=kcal; mProtein.value=prot; mGrams.value=grams; }
 
     async function syncAll(){
       const st = document.getElementById("syncStatus");
@@ -430,6 +458,7 @@
       try {
         const res = await fetch(`${API_URL}?key=${encodeURIComponent(KEY)}`);
         const data = await res.json();
+        if (data && data.ok === false) { st.textContent = data.error || "Auth error"; return; }
         state = normalizeState(data);
         localStorage.setItem("narpavi_cache", JSON.stringify(state));
         st.textContent = "Synced ✓";
@@ -448,7 +477,7 @@
           body:JSON.stringify({...payload, key:KEY})
         });
         toast("Saved ✓ Keep going!");
-        setTimeout(syncAll, 900);
+        setTimeout(syncAll, 1000);
       } catch(e){ toast("Sync error"); }
     }
 
@@ -458,15 +487,30 @@
       postAction({action:"add_transaction",date:tDate.value,type:tType.value,category:tCat.value||"General",amount:amt,note:tNote.value});
       tAmt.value=""; tNote.value="";
     }
-    function deleteTxn(rowOrId){ postAction({action:"delete_transaction",id:rowOrId}); }
-    function saveRem(){ if (!rTitle.value) return toast("Enter reminder"); postAction({action:"add_reminder",date:rDate.value,title:rTitle.value}); rTitle.value=""; }
-    function saveMeal(){ if (!mFood.value) return toast("Enter food"); postAction({action:"add_meal",date:mDate.value,meal:mSlot.value,food:mFood.value,kcal:Number(mKcal.value||0),protein:Number(mProtein.value||0)}); mFood.value=""; mKcal.value=""; mProtein.value=""; }
-    function saveFamily(){ if (!fName.value) return toast("Enter name"); postAction({action:"add_family",name:fName.value,blood:fGroup.value,age:fAge.value,note:fNote.value}); fName.value=""; fGroup.value=""; fAge.value=""; fNote.value=""; }
-    function saveProj(){ if (!pProp.value) return toast("Enter property"); postAction({action:"add_project_rent",property:pProp.value,stage:pStage.value,amount:Number(pAmt.value||0),status:pStatus.value}); pProp.value=""; pStage.value=""; pAmt.value=""; pStatus.value=""; }
+    function saveRem(){
+      if (!rTitle.value) return toast("Enter reminder");
+      postAction({action:"add_reminder",title:rTitle.value,type:"Bill",category:"General",amount:Number(rAmt.value||0),due_date:rDate.value,frequency:rFreq.value});
+      rTitle.value=""; rAmt.value="";
+    }
+    function saveMeal(){
+      if (!mFood.value) return toast("Enter food");
+      postAction({action:"add_meal",date:mDate.value,meal:mSlot.value,food:mFood.value,grams:Number(mGrams.value||250),protein:Number(mProtein.value||0),fiber:0,kcal:Number(mKcal.value||0)});
+      mFood.value=""; mKcal.value=""; mProtein.value=""; mGrams.value="";
+    }
+    function saveFamily(){
+      if (!fName.value) return toast("Enter name");
+      postAction({action:"add_family",name:fName.value,age:Number(fAge.value||30),activity:fActivity.value||"Moderate Walk",notes:fNote.value});
+      fName.value=""; fAge.value=""; fActivity.value=""; fNote.value="";
+    }
+    function saveProj(){
+      if (!pProp.value) return toast("Enter property");
+      postAction({action:"add_project_rent",date:today,module:"Project",property:pProp.value,stage:pStage.value,amount:Number(pAmt.value||0),status:pStatus.value||"Completed"});
+      pProp.value=""; pStage.value=""; pAmt.value=""; pStatus.value="";
+    }
 
     function exportCSV(){
       const txns = state.transactions || [];
-      const rows = [["Date","Type","Category","Amount","Note"], ...txns.map(x=>[x.date||"",x.type||"",x.category||"",x.amount||0,x.note||""])];
+      const rows = [["Date","Type","Category","Amount","Note"], ...txns.map(x=>[x.date,x.type,x.category,x.amount,x.note])];
       const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
@@ -482,8 +526,8 @@
       const fam = state.family || [];
       const projs = state.projects || [];
 
-      const inc = txns.filter(x=>x.type==="Income").reduce((s,x)=>s+Number(x.amount||0),0);
-      const exp = txns.filter(x=>x.type!=="Income").reduce((s,x)=>s+Number(x.amount||0),0);
+      const inc = txns.filter(x=>x.type.toLowerCase()==="income").reduce((s,x)=>s+Number(x.amount||0),0);
+      const exp = txns.filter(x=>x.type.toLowerCase()!=="income").reduce((s,x)=>s+Number(x.amount||0),0);
       const bal = inc - exp;
 
       kpiInc.textContent = "₹"+inc.toLocaleString("en-IN");
@@ -500,7 +544,7 @@
       donutRing.setAttribute("stroke-dasharray", `${(ratio*circ).toFixed(1)} ${circ.toFixed(1)}`);
 
       const byCat = {};
-      txns.filter(x=>x.type!=="Income").forEach(x=>{
+      txns.filter(x=>x.type.toLowerCase()!=="income").forEach(x=>{
         const k = x.category || "General";
         byCat[k] = (byCat[k] || 0) + Number(x.amount || 0);
       });
@@ -518,9 +562,9 @@
       repCount.textContent = txns.length;
 
       renderTxns();
-      remBody.innerHTML = rems.slice(0,20).map(r=>`<tr><td>${r.date||""}</td><td>${r.title||r.note||""}</td></tr>`).join("") || `<tr><td colspan="2">No reminders</td></tr>`;
-      famBody.innerHTML = fam.map(f=>`<tr><td>${f.name||""}</td><td>${f.blood||""}</td><td>${f.note||f.activity||""}</td></tr>`).join("") || `<tr><td colspan="3">No members</td></tr>`;
-      projBody.innerHTML = projs.map(p=>`<tr><td>${p.property||""}</td><td>${p.stage||""}</td><td>₹${Number(p.amount||0).toLocaleString("en-IN")}</td><td>${p.status||""}</td></tr>`).join("") || `<tr><td colspan="4">No entries</td></tr>`;
+      remBody.innerHTML = rems.slice(0,20).map(r=>`<tr><td>${r.date}</td><td>${r.title}</td><td>₹${r.amount.toLocaleString("en-IN")}</td><td>${r.status}</td></tr>`).join("") || `<tr><td colspan="4">No reminders</td></tr>`;
+      famBody.innerHTML = fam.map(f=>`<tr><td>${f.name}</td><td>${f.activity}</td><td>${f.notes}</td></tr>`).join("") || `<tr><td colspan="3">No members</td></tr>`;
+      projBody.innerHTML = projs.map(p=>`<tr><td>${p.property}</td><td>${p.stage}</td><td>₹${p.amount.toLocaleString("en-IN")}</td><td>${p.status}</td></tr>`).join("") || `<tr><td colspan="4">No entries</td></tr>`;
 
       const loggedDays = new Set(meals.map(m=>String(m.date||"").slice(-2).replace(/^0/,"")));
       calGrid.innerHTML = Array.from({length:31},(_,i)=>{
@@ -532,14 +576,14 @@
     function renderTxns(){
       const q = (tSearch.value||"").toLowerCase();
       const txns = (state.transactions||[]).filter(x=>JSON.stringify(x).toLowerCase().includes(q));
-      txnBody.innerHTML = txns.slice(0,25).map((x,idx)=>{
-        const isIn = x.type==="Income";
+      txnBody.innerHTML = txns.slice(0,25).map(x=>{
+        const isIn = x.type.toLowerCase()==="income";
         return `<tr>
-          <td>${x.date||""}</td>
-          <td><span class="pill ${isIn?"in":"ex"}">${x.type||"Expense"}</span></td>
-          <td>${x.category||""}</td>
+          <td>${x.date}</td>
+          <td><span class="pill ${isIn?"in":"ex"}">${x.type}</span></td>
+          <td>${x.category}</td>
           <td>₹${Number(x.amount||0).toLocaleString("en-IN")}</td>
-          <td><button class="btn btn-danger" style="padding:5px 8px;font-size:.75rem" onclick="deleteTxn('${x.id||idx}')">Del</button></td>
+          <td>${x.account || "—"}</td>
         </tr>`;
       }).join("") || `<tr><td colspan="5">No transactions</td></tr>`;
     }
