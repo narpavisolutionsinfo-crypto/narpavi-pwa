@@ -161,7 +161,7 @@
     </header>
 
     <div class="moti">
-      <span id="motiText">💪 Every smart rupee saved today builds your freedom tomorrow!</span>
+      <span id="motiText">💪 Small daily savings create huge peace of mind!</span>
       <button class="btn btn-soft" style="padding:6px 10px;font-size:.76rem" onclick="nextTip()">💡 Tip</button>
     </div>
 
@@ -356,7 +356,26 @@
     ];
     let tipIdx = 0, motiIdx = 0;
 
-    let state = JSON.parse(localStorage.getItem("narpavi_cache") || "{}");
+    function normalizeState(raw){
+      if (!raw || typeof raw !== "object") return {};
+      const txns = raw.transactions || raw.Transactions || raw.data || [];
+      return {
+        transactions: txns.map(x => ({
+          id: x.id || x.Transaction_ID || "",
+          date: x.date || x.Date || "",
+          type: x.type || x.Type || "Expense",
+          category: x.category || x.Category || "General",
+          amount: Number(x.amount ?? x.Amount ?? 0),
+          note: x.note || x.Sub_Note || ""
+        })),
+        reminders: raw.reminders || raw.Reminders || [],
+        meals: raw.meals || raw.Health_Log || [],
+        family: raw.family || raw.Blood_Donations || [],
+        projects: raw.projects || raw.Projects_Rent || []
+      };
+    }
+
+    let state = normalizeState(JSON.parse(localStorage.getItem("narpavi_cache") || "{}"));
     const today = new Date().toISOString().slice(0,10);
     ["tDate","rDate","mDate"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today;});
     document.getElementById("monthLabel").textContent = new Date().toLocaleString("en-IN",{month:"short",year:"numeric"});
@@ -411,7 +430,7 @@
       try {
         const res = await fetch(`${API_URL}?key=${encodeURIComponent(KEY)}`);
         const data = await res.json();
-        state = data;
+        state = normalizeState(data);
         localStorage.setItem("narpavi_cache", JSON.stringify(state));
         st.textContent = "Synced ✓";
         renderAll();
