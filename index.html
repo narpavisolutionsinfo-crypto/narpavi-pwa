@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Narpavi Money & Life Hub v14.0</title>
+  <title>Narpavi Money & Life Hub v15.0</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ec4899" />
   <style>
@@ -12,7 +12,7 @@
     body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 8% 0%,#fde68a 0%,transparent 38%),radial-gradient(circle at 92% 4%,#fbcfe8 0%,transparent 42%),radial-gradient(circle at 50% 100%,#a5f3fc 0%,transparent 48%),linear-gradient(160deg,#fff7ed 0%,#eef2ff 52%,#fdf2f8 100%);color:var(--ink);min-height:100vh;padding-bottom:106px;overflow-x:hidden}
     .lock,.modal-bg{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:18px;background:rgba(15,23,42,.45);backdrop-filter:blur(6px)}
     .lock{display:grid;background:linear-gradient(135deg,#fef3c7,#e0e7ff,#fce7f3);backdrop-filter:none}
-    .lock-box,.modal-box{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.22)}
+    .lock-box,.modal-box{width:100%;max-width:410px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.22)}
     .lock-box{text-align:center}
     .wrap{max-width:1180px;margin:0 auto;padding:0 10px}
     .hero{margin:10px 0 8px;padding:14px 16px;border-radius:24px;color:#fff;background:linear-gradient(125deg,#f59e0b 0%,#ec4899 50%,#6366f1 100%);box-shadow:0 16px 34px rgba(236,72,153,.28);display:flex;flex-direction:column;gap:10px}
@@ -81,6 +81,17 @@
     .act-wrap{display:flex;gap:4px}
     .track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b)}
     .cat-row{margin:7px 0}.cat-meta{display:flex;justify-content:space-between;font-size:.77rem;font-weight:700;margin-bottom:3px}
+    .donut-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .donut{width:136px;height:136px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 136px;box-shadow:0 10px 24px rgba(15,23,42,.1)}
+    .donut::after{content:"";width:86px;height:86px;border-radius:50%;background:#fff}
+    .donut-center{position:absolute;z-index:2;text-align:center;font-weight:800;font-size:.8rem;line-height:1.15}
+    .legend{flex:1;min-width:190px}
+    .legend-item{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;padding:4px 0;border-bottom:1px dashed #f1f5f9}
+    .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+    .budget-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fffbeb,#fdf2f8);border:1px solid #fde68a;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+    .ring-badge{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.78rem;text-align:center;background:conic-gradient(#f59e0b var(--pct,100%),#e2e8f0 0);position:relative}
+    .ring-badge::after{content:"";width:56px;height:56px;border-radius:50%;background:#fff;position:absolute}
+    .ring-badge span{position:relative;z-index:2;line-height:1.05}
     .prop-card{background:linear-gradient(135deg,#fff,#f8fafc,#fdf2f8);border:1px solid #e2e8f0;border-radius:18px;padding:13px;margin-bottom:10px}
     .member-tag{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#1e293b;border:1px solid #c7d2fe;border-radius:999px;padding:4px 10px;font-size:.74rem;font-weight:700;margin:3px 4px 3px 0}
     .wa-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -88,6 +99,8 @@
     .member-card{background:linear-gradient(135deg,#f8fafc,#fdf2f8);border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-bottom:8px}
     .macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}@media(max-width:600px){.macro-grid{grid-template-columns:repeat(2,1fr)}}
     .macro-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;font-size:.76rem}
+    .acct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:720px){.acct-grid{grid-template-columns:1fr}}
+    .acct-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:12px}
   </style>
 </head>
 <body>
@@ -96,7 +109,7 @@
   <div class="lock" id="lockScreen">
     <div class="lock-box">
       <div style="font-size:2.2rem">🔐</div>
-      <h2 style="margin:6px 0 4px">Narpavi Hub v14.0</h2>
+      <h2 style="margin:6px 0 4px">Narpavi Hub v15.0</h2>
       <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN (1234)" style="text-align:center;margin:10px 0" />
       <button class="btn btn-grad" style="width:100%" onclick="unlockApp()">Unlock</button>
     </div>
@@ -122,7 +135,7 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>✨ Narpavi Money & Life Hub v14.0</h1>
+          <h1>✨ Narpavi Money & Life Hub v15.0</h1>
           <div class="status"><span id="syncStatus">Ready</span> • <span id="monthSummary"></span></div>
         </div>
         <div class="hero-controls">
@@ -143,31 +156,18 @@
       <div class="avatar-3d" id="avatar3d" aria-hidden="true">
         <svg width="74" height="74" viewBox="0 0 120 120">
           <defs>
-            <radialGradient id="kidSkin" cx="40%" cy="28%" r="70%">
-              <stop offset="0%" stop-color="#fff1e6"/><stop offset="55%" stop-color="#f3c59b"/><stop offset="100%" stop-color="#d4956a"/>
-            </radialGradient>
-            <linearGradient id="kidHoodie" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#8b5cf6"/>
-            </linearGradient>
+            <radialGradient id="kidSkin" cx="40%" cy="28%" r="70%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="55%" stop-color="#f3c59b"/><stop offset="100%" stop-color="#d4956a"/></radialGradient>
+            <linearGradient id="kidHoodie" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
           </defs>
-          <!-- Hoodie -->
           <path d="M22 118 C26 88, 94 88, 98 118 Z" fill="url(#kidHoodie)"/>
           <circle cx="48" cy="102" r="3" fill="#fff"/><circle cx="72" cy="102" r="3" fill="#fff"/>
-          <!-- Ears -->
           <circle cx="29" cy="60" r="8.5" fill="#e6b085"/><circle cx="91" cy="60" r="8.5" fill="#e6b085"/>
-          <!-- Chubby Child Head -->
           <circle cx="60" cy="56" r="31" fill="url(#kidSkin)"/>
-          <!-- Cute Hair Tuft -->
           <path d="M32 45 C35 20, 86 20, 88 45 C77 32, 43 32, 32 45 Z" fill="#1e293b"/>
           <path d="M58 24 Q68 12 75 26" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-          <!-- Rosy Cheeks -->
-          <ellipse cx="39" cy="64" rx="6.5" ry="4" fill="#fb7185" opacity=".45"/>
-          <ellipse cx="81" cy="64" rx="6.5" ry="4" fill="#fb7185" opacity=".45"/>
-          <!-- Big Sparkly Eyes -->
+          <ellipse cx="39" cy="64" rx="6.5" ry="4" fill="#fb7185" opacity=".45"/><ellipse cx="81" cy="64" rx="6.5" ry="4" fill="#fb7185" opacity=".45"/>
           <circle cx="46" cy="55" r="5.6" fill="#0f172a"/><circle cx="74" cy="55" r="5.6" fill="#0f172a"/>
           <circle cx="48.2" cy="52.6" r="2.2" fill="#fff"/><circle cx="76.2" cy="52.6" r="2.2" fill="#fff"/>
-          <circle cx="44.5" cy="57" r="1.1" fill="#fff"/><circle cx="72.5" cy="57" r="1.1" fill="#fff"/>
-          <!-- Button Nose & Happy Smile -->
           <circle cx="60" cy="62" r="2.6" fill="#c27d53"/>
           <path id="mouthCoach" d="M48 70 Q60 81 72 70" fill="none" stroke="#9f1239" stroke-width="3.2" stroke-linecap="round"/>
         </svg>
@@ -192,10 +192,31 @@
 
     <!-- MONEY TAB -->
     <section id="tab-money" class="tab active">
+      <div class="budget-banner">
+        <div>
+          <div style="font-size:.75rem;font-weight:800;color:#92400e">🎯 MONTHLY BUDGET PLAN</div>
+          <div style="font-size:.86rem;font-weight:800;margin-top:2px" id="budgetSummaryText"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input id="budgetLimitInput" type="number" style="width:125px" onchange="updateBudgetLimit()" placeholder="Budget Rs."/>
+          <div class="ring-badge" id="budgetRing" style="--pct:100%"><span id="budgetPct">100%<br><small>Left</small></span></div>
+        </div>
+      </div>
+
       <div class="grid2">
         <div class="card">
-          <h2>📊 Selected Month Breakdown</h2>
-          <div id="catBars"></div>
+          <h2>
+            <span>🍩 Category Analytics</span>
+            <span style="display:flex;gap:4px">
+              <button class="m-pill active" id="chartExpBtn" onclick="setChartType('Expense')">Expenses</button>
+              <button class="m-pill" id="chartIncBtn" onclick="setChartType('Income')">Income</button>
+            </span>
+          </h2>
+          <div class="donut-wrap">
+            <div class="donut" id="donutChart"><div class="donut-center" id="donutCenter">Rs.0</div></div>
+            <div class="legend" id="donutLegend"></div>
+          </div>
+          <div id="catBars" style="margin-top:10px"></div>
           <div id="spendAdvice" class="advise-box advise-good"></div>
         </div>
         <div class="card">
@@ -206,13 +227,24 @@
           </div>
           <div class="grid"><input type="date" id="tDate" onchange="onDateChange()"/><input id="tAmt" type="number" placeholder="Rs. Amount"/></div>
           <div class="chips" id="catChips"></div>
-          <div class="grid"><input id="tCat" placeholder="Category (auto-saves)"/><input id="tNote" placeholder="Sub_Note"/></div>
+          <div class="grid">
+            <input id="tCat" placeholder="Category (auto-saves)"/>
+            <select id="tAcct"><option>Cash</option><option>Bank</option><option>House Rent A/c</option><option>Gold Seetu</option></select>
+          </div>
+          <input id="tNote" placeholder="Sub_Note (optional)" style="margin-top:8px"/>
           <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveTxn()">💾 Save</button>
         </div>
       </div>
+
+      <!-- Accounts & Net Worth Strip -->
+      <div class="card">
+        <h2>🏦 Accounts & Net Worth <button class="btn btn-soft btn-xs" onclick="backupJSON()">💾 Backup JSON</button></h2>
+        <div class="acct-grid" id="acctCards"></div>
+      </div>
+
       <div class="card">
         <h2>📋 Selected Month History <input id="searchTxn" oninput="renderAll()" placeholder="Search..." style="max-width:200px;padding:6px 10px;font-size:.78rem"/></h2>
-        <div style="overflow:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="txnBody"></tbody></table></div>
+        <div style="overflow:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Account</th><th>Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="txnBody"></tbody></table></div>
       </div>
     </section>
 
@@ -221,92 +253,60 @@
       <div class="card">
         <h2>🧵 சங்கீதா தையல் (Auto Customer & Material Lists)</h2>
         <div class="chips" id="custChips"></div>
-        <div class="grid">
-          <input id="sCust" placeholder="Customer Name (auto-saves)"/><input id="sItem" placeholder="Blouse / Shirt / Chudi"/><input id="sAmt" type="number" placeholder="Stitch Rs."/><button class="btn btn-mint" onclick="saveStitchIncome()">💾 Save Stitch</button>
-        </div>
+        <div class="grid"><input id="sCust" placeholder="Customer Name"/><input id="sItem" placeholder="Blouse / Shirt / Chudi"/><input id="sAmt" type="number" placeholder="Stitch Rs."/><button class="btn btn-mint" onclick="saveStitchIncome()">💾 Save Stitch</button></div>
         <hr style="border:0;border-top:1px solid #f1f5f9;margin:12px 0">
         <div class="chips" id="matChips"></div>
-        <div class="grid">
-          <input id="smOrder" placeholder="Order ref"/><input id="smItem" placeholder="Material item (auto-saves)"/><input id="smAmt" type="number" placeholder="Material Rs."/><button class="btn btn-grad" onclick="saveStitchMaterial()">➕ Add Material</button>
-        </div>
+        <div class="grid"><input id="smOrder" placeholder="Order ref"/><input id="smItem" placeholder="Material item"/><input id="smAmt" type="number" placeholder="Material Rs."/><button class="btn btn-grad" onclick="saveStitchMaterial()">➕ Add Material</button></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="orderLookup" onchange="renderOrderLookup()" style="max-width:280px"></select></div>
         <div id="lookupResult" class="advise-box advise-good"></div>
         <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Date</th><th>Kind</th><th>Order</th><th>Item</th><th>Amount</th><th>Action</th></tr></thead><tbody id="tailorBody"></tbody></table></div>
       </div>
     </section>
 
-    <!-- ADVANCED RENT & PROPERTY MANAGER -->
+    <!-- RENT & PROPERTY MANAGER -->
     <section id="tab-rent" class="tab">
       <div class="card">
         <h2>🏠🏪 Property Manager (Agreement From-To, Increment, Members & Ledger)</h2>
         <div class="grid">
           <select id="rentUnit" onchange="loadUnitIntoForm()"><option>Ground Floor - House 1</option><option>1st Floor - House 2</option><option>Shop - Commercial</option></select>
-          <input id="rentTenant" placeholder="Primary Tenant Name"/>
-          <input id="rentPhone" placeholder="Tenant WhatsApp (e.g. 9198XXXXXXXX)"/>
-          <input id="rentEmerg" placeholder="Emergency Contact Number"/>
-          <input id="rentAmt" type="number" placeholder="Agreed Rent Rs."/>
-          <input id="rentAdv" type="number" placeholder="Advance Received Rs."/>
+          <input id="rentTenant" placeholder="Primary Tenant Name"/><input id="rentPhone" placeholder="Tenant WhatsApp"/><input id="rentEmerg" placeholder="Emergency Contact"/>
+          <input id="rentAmt" type="number" placeholder="Agreed Rent Rs."/><input id="rentAdv" type="number" placeholder="Advance Received Rs."/>
           <div><small style="color:#64748b;font-weight:700">Agreement From</small><input type="date" id="rentFrom"/></div>
           <div><small style="color:#64748b;font-weight:700">Agreement To</small><input type="date" id="rentTo"/></div>
-          <select id="rentCycle">
-            <option value="Yearly (12m)">Increment: Yearly (12m)</option>
-            <option value="11 Months">Increment: 11 Months</option>
-            <option value="Half-Yearly (6m)">Increment: Half-Yearly (6m)</option>
-            <option value="Every 2 Years">Increment: Every 2 Years</option>
-            <option value="Custom">Increment: Custom</option>
-          </select>
-          <input id="rentIncPct" placeholder="Increment % / Rule (e.g. 5% or Rs.500)"/>
-          <input id="rentPaint" placeholder="Paint Color (e.g. Ivory / Cream)"/>
-          <input id="rentEbProc" placeholder="EB Who Pays & Procedure"/>
+          <select id="rentCycle"><option value="Yearly (12m)">Increment: Yearly (12m)</option><option value="11 Months">Increment: 11 Months</option><option value="Half-Yearly (6m)">Increment: Half-Yearly (6m)</option><option value="Every 2 Years">Increment: Every 2 Years</option><option value="Custom">Increment: Custom</option></select>
+          <input id="rentIncPct" placeholder="Increment % / Rule (e.g. 5%)"/><input id="rentPaint" placeholder="Paint Color"/><input id="rentEbProc" placeholder="EB Who Pays & Procedure"/>
         </div>
-
-        <!-- Multiple Tenant Members (Name + Aadhaar) -->
         <div style="margin-top:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px">
-          <div style="font-size:.78rem;font-weight:800;margin-bottom:6px">👥 Tenant Members (Name + Aadhaar Number)</div>
-          <div class="grid3">
-            <input id="mName" placeholder="Member Name"/>
-            <input id="mAadhaar" placeholder="Aadhaar Number (XXXX-XXXX-XXXX)"/>
-            <button type="button" class="btn btn-mint" onclick="addTenantMember()">➕ Add Member</button>
-          </div>
+          <div style="font-size:.78rem;font-weight:800;margin-bottom:6px">👥 Tenant Members (Name + Aadhaar)</div>
+          <div class="grid3"><input id="mName" placeholder="Member Name"/><input id="mAadhaar" placeholder="Aadhaar Number"/><button type="button" class="btn btn-mint" onclick="addTenantMember()">➕ Add Member</button></div>
           <div id="draftMembersList" style="margin-top:6px"></div>
         </div>
-
         <div class="grid" style="margin-top:8px">
           <div><small style="color:#64748b;font-weight:700">📄 Agreement Copy</small><input type="file" accept="image/*,.pdf" onchange="attachRentFile(this,'agreeImg')"/></div>
           <div><small style="color:#64748b;font-weight:700">🪪 Aadhaar Card</small><input type="file" accept="image/*,.pdf" onchange="attachRentFile(this,'aadhaarImg')"/></div>
         </div>
         <button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveRent()">💾 Save Property Details</button>
       </div>
-
-      <!-- Month-wise Rent Payment Entry -->
       <div class="card">
-        <h2>🗓️ Month-wise Rent Entry (List & History)</h2>
+        <h2>🗓️ Month-wise Rent Entry</h2>
         <div class="grid">
           <select id="rlUnit"><option>Ground Floor - House 1</option><option>1st Floor - House 2</option><option>Shop - Commercial</option></select>
-          <input type="month" id="rlMonth"/>
-          <input type="number" id="rlRent" placeholder="Paid Rent Rs."/>
-          <input type="number" id="rlWater" placeholder="Water / EB Rs."/>
-          <select id="rlStatus"><option>Paid</option><option>Pending</option></select>
-          <button class="btn btn-mint" onclick="addRentLedger()">➕ Record Month Rent</button>
+          <input type="month" id="rlMonth"/><input type="number" id="rlRent" placeholder="Paid Rent Rs."/><input type="number" id="rlWater" placeholder="Water / EB Rs."/>
+          <select id="rlStatus"><option>Paid</option><option>Pending</option></select><button class="btn btn-mint" onclick="addRentLedger()">➕ Record Month Rent</button>
         </div>
-        <div style="overflow:auto;margin-top:10px">
-          <table><thead><tr><th>Month</th><th>Unit</th><th>Rent</th><th>Water/EB</th><th>Status</th><th>Action</th></tr></thead><tbody id="rentLedgerBody"></tbody></table>
-        </div>
+        <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Month</th><th>Unit</th><th>Rent</th><th>Water/EB</th><th>Status</th><th>Action</th></tr></thead><tbody id="rentLedgerBody"></tbody></table></div>
       </div>
-
-      <!-- Emergency Broadcast -->
       <div class="card">
         <h2>🚨 Emergency Alert Broadcast</h2>
         <textarea id="emergText" rows="2">⚠️ அவசர தகவல் (Emergency Alert): வீடு/கடை பகுதியில் பாதுகாப்பு கவனம் தேவை. உடனே தொடர்பு கொள்ளவும்!</textarea>
         <div id="emergChecks" class="chips" style="margin-top:8px"></div>
         <button class="btn btn-danger" onclick="sendEmergencyBroadcast()">🚨 Launch WhatsApp Alert for Selected</button>
       </div>
-
       <div id="propCards"></div>
     </section>
 
     <section id="tab-goals" class="tab">
-      <div class="card"><h2>🎯 Vault</h2><div class="grid"><input id="gTitle" placeholder="Goal / Bill"/><input id="gAmt" type="number" placeholder="Rs."/></div><button class="btn btn-mint" style="width:100%;margin-top:10px" onclick="saveGoal()">Add</button><div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Title</th><th>Amount</th><th>Action</th></tr></thead><tbody id="goalBody"></tbody></table></div></div>
+      <div class="card"><h2>🎯 Vault & Assets/Liabilities</h2><div class="grid"><input id="gTitle" placeholder="Goal / Asset / Loan"/><input id="gAmt" type="number" placeholder="Rs."/></div><button class="btn btn-mint" style="width:100%;margin-top:10px" onclick="saveGoal()">Add</button><div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Title</th><th>Amount</th><th>Action</th></tr></thead><tbody id="goalBody"></tbody></table></div></div>
     </section>
     <section id="tab-diet" class="tab">
       <div class="card"><h2>🥗 Smart Diet & Macro Analyzer</h2><div class="grid"><select id="dMember" onchange="renderDietCards()"><option>Ganeshkumar Selvaraj</option><option>Sangeetha</option><option>Sarguru</option></select><input id="dFood" placeholder="Food"/><input id="dProt" type="number" placeholder="Protein g"/><input id="dFiber" type="number" placeholder="Fiber g"/><input id="dCarbs" type="number" placeholder="Carbs g"/><input id="dFat" type="number" placeholder="Fat g"/></div><button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveDietEntry()">Log Food</button></div>
@@ -328,12 +328,13 @@
     const API_URL="https://script.google.com/macros/s/AKfycbxDoy8jsUZZ3pvA-9OPbZRZGWZ-IWRZYGnrqk9VBDtuXD53_zvbesoWUQVkkTvHXNwoXw/exec";
     const KEY=new URLSearchParams(location.search).get("key")||localStorage.getItem("narpavi_key")||"narpavi2026";
     const PIN="1234";
-    const PALETTE=["#ef4444","#f59e0b","#10b981","#06b6d4","#6366f1","#ec4899","#8b5cf6","#0d9488"];
-    const DEFAULT_CATS=["EB","Rent","Grocery","Petrol","Water","Food","Medical","Salary"];
+    const PALETTE=["#f59e0b","#38bdf8","#f472b6","#34d399","#a78bfa","#fb7185","#14b8a6","#6366f1"];
+    const DEFAULT_CATS=["House Rent","Shop Rent","Share Market","Gold Seetu","Chit / Seettu","Grocery","Transportation","EB","Water","Food","Medical","Baby Care","Insurance","Salary"];
     const DEFAULT_MATS=["Thread","Lining cloth","Saree Falls","Kokki","Buttons","Zip","Canvas","Hook","Piping"];
+    const BUDGET_LIMITS={Grocery:8000,Food:4000,Transportation:4500,EB:3000,Medical:3000,"Baby Care":3500};
 
     let langTa=(localStorage.getItem("narpavi_lang")??"1")==="1";
-    let advMode="fin", currentType="Expense", pinVerifiedUntil=0, pendingAuth=null, editingRef=null, lastDeleted=null, userPickedMonth=false;
+    let advMode="fin", chartType="Expense", currentType="Expense", pinVerifiedUntil=0, pendingAuth=null, editingRef=null, lastDeleted=null, userPickedMonth=false;
     let tempFiles={agreeImg:"",aadhaarImg:""}, draftMembers=[];
 
     const MEMBERS=[
@@ -344,12 +345,12 @@
     const today=new Date().toISOString().slice(0,10);
     tDate.value=today; rlMonth.value=today.slice(0,7);
 
-    let state=JSON.parse(localStorage.getItem("narpavi_v14_cache")||localStorage.getItem("narpavi_v13_cache")||"{}");
-    state.transactions=(state.transactions||[]).map((x,i)=>({...x,_id:x._id||"tx-"+i}));
+    let state=JSON.parse(localStorage.getItem("narpavi_v15_cache")||localStorage.getItem("narpavi_v14_cache")||"{}");
+    state.transactions=(state.transactions||[]).map((x,i)=>({...x,_id:x._id||"tx-"+i,account:x.account||"Cash"}));
     state.tailor=(state.tailor||[]).map((x,i)=>({...x,_id:x._id||"tl-"+i}));
     state.customCats=state.customCats||[]; state.savedCustomers=state.savedCustomers||[]; state.savedMaterials=state.savedMaterials||[];
     state.goals=state.goals||[]; state.diet=state.diet||[{_id:"dt-1",member:"Ganeshkumar Selvaraj",food:"Idli + Sambar",p:24,f:8,c:62,fat:10}];
-    state.rentLedger=state.rentLedger||[];
+    state.rentLedger=state.rentLedger||[]; state.monthlyBudget=Number(state.monthlyBudget||28000);
     state.rents=(state.rents&&state.rents.length?state.rents:[
       {_id:"rn-1",unit:"Ground Floor - House 1",tenant:"—",phone:"",emerg:"",rent:0,advance:0,from:today,to:"",cycle:"Yearly (12m)",incPct:"5%",paint:"Ivory",ebProc:"Separate Meter",members:[],agreeImg:"",aadhaarImg:""},
       {_id:"rn-2",unit:"1st Floor - House 2",tenant:"—",phone:"",emerg:"",rent:0,advance:0,from:today,to:"",cycle:"Yearly (12m)",incPct:"5%",paint:"Cream",ebProc:"Separate Meter",members:[],agreeImg:"",aadhaarImg:""},
@@ -361,24 +362,15 @@
     function cleanPhone(p){const d=String(p||"").replace(/\D/g,"");return d.length===10?"91"+d:d;}
     function waUrl(phone,msg){return `https://wa.me/${cleanPhone(phone)}?text=${encodeURIComponent(msg)}`;}
 
+    budgetLimitInput.value=state.monthlyBudget;
     if(sessionStorage.getItem("narpavi_unlocked")==="1"){lockScreen.style.display="none";loadUnitIntoForm();renderChips();renderAll();syncAll();}else{loadUnitIntoForm();renderChips();renderAll();}
 
-    function loadUnitIntoForm(){
-      const r=(state.rents||[]).find(x=>x.unit===rentUnit.value);if(!r)return;
-      rentTenant.value=r.tenant==="—"?"":r.tenant; rentPhone.value=r.phone||""; rentEmerg.value=r.emerg||"";
-      rentAmt.value=r.rent||""; rentAdv.value=r.advance||""; rentFrom.value=r.from||today; rentTo.value=r.to||"";
-      rentCycle.value=r.cycle||"Yearly (12m)"; rentIncPct.value=r.incPct||""; rentPaint.value=r.paint||""; rentEbProc.value=r.ebProc||"";
-      draftMembers=Array.isArray(r.members)?r.members.map(m=>({...m})):[];
-      renderDraftMembers();
-    }
-    function addTenantMember(){
-      const name=(mName.value||"").trim();const aadhaar=(mAadhaar.value||"").trim();
-      if(!name)return toast("Enter member name");
-      draftMembers.push({name,aadhaar});mName.value="";mAadhaar.value="";renderDraftMembers();
-    }
+    function setChartType(t){chartType=t;chartExpBtn.classList.toggle("active",t==="Expense");chartIncBtn.classList.toggle("active",t==="Income");renderAll();}
+    function updateBudgetLimit(){state.monthlyBudget=Math.max(0,Number(budgetLimitInput.value||0));saveLocal();renderAll();}
+    function loadUnitIntoForm(){const r=(state.rents||[]).find(x=>x.unit===rentUnit.value);if(!r)return;rentTenant.value=r.tenant==="—"?"":r.tenant;rentPhone.value=r.phone||"";rentEmerg.value=r.emerg||"";rentAmt.value=r.rent||"";rentAdv.value=r.advance||"";rentFrom.value=r.from||today;rentTo.value=r.to||"";rentCycle.value=r.cycle||"Yearly (12m)";rentIncPct.value=r.incPct||"";rentPaint.value=r.paint||"";rentEbProc.value=r.ebProc||"";draftMembers=Array.isArray(r.members)?r.members.map(m=>({...m})):[];renderDraftMembers();}
+    function addTenantMember(){const name=(mName.value||"").trim();const aadhaar=(mAadhaar.value||"").trim();if(!name)return toast("Enter member name");draftMembers.push({name,aadhaar});mName.value="";mAadhaar.value="";renderDraftMembers();}
     function removeDraftMember(i){draftMembers.splice(i,1);renderDraftMembers();}
     function renderDraftMembers(){draftMembersList.innerHTML=draftMembers.map((m,i)=>`<span class="member-tag">👤 ${m.name} ${m.aadhaar?`• 🪪 ${m.aadhaar}`:""} <button type="button" class="btn btn-danger btn-xs" onclick="removeDraftMember(${i})">×</button></span>`).join("");}
-
     function setAdvMode(m){advMode=m;modeFin.classList.toggle("active",m==="fin");modePraise.classList.toggle("active",m==="praise");modeDoc.classList.toggle("active",m==="doc");renderAll();}
     function onMonthSelect(){userPickedMonth=true;renderAll();}
     function setType(tp){currentType=tp;segExp.classList.toggle("active",tp==="Expense");segInc.classList.toggle("active",tp==="Income");}
@@ -409,14 +401,14 @@
     function confirmPinAuth(){if(authPinInput.value!==PIN)return toast("Wrong PIN");pinVerifiedUntil=Date.now()+300000;const fn=pendingAuth;closePinModal();if(fn)fn();}
     function requestDelete(bucket,id){runWithPin("Delete",()=>{const idx=state[bucket].findIndex(x=>x._id===id);if(idx<0)return;const [removed]=state[bucket].splice(idx,1);lastDeleted={bucket,idx,item:removed};saveLocal();renderAll();toast("Deleted ✓",true);});}
     function undoDelete(){if(!lastDeleted)return;state[lastDeleted.bucket].splice(lastDeleted.idx,0,lastDeleted.item);lastDeleted=null;undoBtn.style.display="none";saveLocal();renderAll();toast("Restored ✓");}
-    function requestEdit(bucket,id){runWithPin("Edit",()=>{const item=state[bucket].find(x=>x._id===id);if(!item)return;editingRef={bucket,id};const fields=bucket==="transactions"?[["date","Date","date"],["type","Type","text"],["category","Category","text"],["amount","Amount","number"],["note","Note","text"]]:bucket==="tailor"?[["date","Date","date"],["kind","Kind","text"],["orderKey","Order","text"],["item","Item","text"],["amount","Amount","number"]]:bucket==="rentLedger"?[["month","Month","month"],["rent","Rent","number"],["water","Water/EB","number"],["status","Status","text"]]:[["unit","Unit","text"],["tenant","Tenant","text"],["rent","Rent","number"],["paint","Paint","text"]];editFields.innerHTML=fields.map(([k,lbl,tp])=>`<div><small style="color:#64748b;font-weight:700">${lbl}</small><input type="${tp}" data-k="${k}" value="${String(item[k]??"").replace(/"/g,"&quot;")}"/></div>`).join("");editModal.style.display="grid";});}
+    function requestEdit(bucket,id){runWithPin("Edit",()=>{const item=state[bucket].find(x=>x._id===id);if(!item)return;editingRef={bucket,id};const fields=bucket==="transactions"?[["date","Date","date"],["type","Type","text"],["category","Category","text"],["account","Account","text"],["amount","Amount","number"],["note","Note","text"]]:bucket==="tailor"?[["date","Date","date"],["kind","Kind","text"],["orderKey","Order","text"],["item","Item","text"],["amount","Amount","number"]]:bucket==="rentLedger"?[["month","Month","month"],["rent","Rent","number"],["water","Water/EB","number"],["status","Status","text"]]:[["unit","Unit","text"],["tenant","Tenant","text"],["rent","Rent","number"],["paint","Paint","text"]];editFields.innerHTML=fields.map(([k,lbl,tp])=>`<div><small style="color:#64748b;font-weight:700">${lbl}</small><input type="${tp}" data-k="${k}" value="${String(item[k]??"").replace(/"/g,"&quot;")}"/></div>`).join("");editModal.style.display="grid";});}
     function closeEditModal(){editModal.style.display="none";editingRef=null;}
     function saveEditedEntry(){if(!editingRef)return;const item=state[editingRef.bucket].find(x=>x._id===editingRef.id);if(!item)return;editFields.querySelectorAll("input").forEach(inp=>{const k=inp.dataset.k;item[k]=inp.type==="number"?Number(inp.value||0):inp.value;});saveLocal();closeEditModal();renderAll();toast("Updated ✓");}
 
     function parseApiPayload(data){
       if(!data||data.ok===false)return false;
       const txSrc=data.transactions||data.Transactions||data.rows||[];
-      if(Array.isArray(txSrc)&&txSrc.length)state.transactions=txSrc.map((x,i)=>({_id:"tx-"+i,date:String(x.Date||x.date||"").slice(0,10),type:String(x.Type||x.type||"Expense"),category:String(x.Category||x.category||"General"),amount:Number(x.Amount??x.amount??0),note:String(x.Sub_Note||x.note||"")}));
+      if(Array.isArray(txSrc)&&txSrc.length)state.transactions=txSrc.map((x,i)=>({_id:"tx-"+i,date:String(x.Date||x.date||"").slice(0,10),type:String(x.Type||x.type||"Expense"),category:String(x.Category||x.category||"General"),account:x.Account||"Cash",amount:Number(x.Amount??x.amount??0),note:String(x.Sub_Note||x.note||"")}));
       const tlSrc=data.tailor||data.Tailoring_Ledger||[];
       if(Array.isArray(tlSrc)&&tlSrc.length)state.tailor=tlSrc.map((x,i)=>({_id:"tl-"+i,date:String(x.Date||x.date||"").slice(0,10),kind:x.Kind||x.kind||"Income",orderKey:x.Ref||x.orderKey||"Order",item:x.Item||x.item||"",amount:Number(x.Amount??x.amount??0)}));
       return true;
@@ -430,32 +422,18 @@
       const s=document.createElement("script");s.src=`${url}&callback=${cb}`;s.onerror=()=>{syncStatus.textContent="Cache";};document.body.appendChild(s);
     }
     async function postAction(payload){try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,key:KEY})});}catch(e){}}
-    function saveLocal(){localStorage.setItem("narpavi_v14_cache",JSON.stringify(state));}
+    function saveLocal(){localStorage.setItem("narpavi_v15_cache",JSON.stringify(state));}
 
-    function saveTxn(){const amt=Number(tAmt.value||0);if(!amt)return;const cat=(tCat.value||"General").trim();if(!DEFAULT_CATS.includes(cat)&&!(state.customCats||[]).includes(cat))state.customCats.push(cat);const row={_id:"tx-"+Date.now(),date:tDate.value||today,type:currentType,category:cat,amount:amt,note:tNote.value};state.transactions.unshift(row);saveLocal();renderChips();const mk=parseMonthKey(row.date);if(mk){monthSelector.value=mk;userPickedMonth=true;}renderAll();postAction({action:"add_transaction",...row});tAmt.value="";tNote.value="";toast("Saved ✓");}
+    function saveTxn(){const amt=Number(tAmt.value||0);if(!amt)return;const cat=(tCat.value||"General").trim();if(!DEFAULT_CATS.includes(cat)&&!(state.customCats||[]).includes(cat))state.customCats.push(cat);const row={_id:"tx-"+Date.now(),date:tDate.value||today,type:currentType,category:cat,account:tAcct.value,amount:amt,note:tNote.value};state.transactions.unshift(row);saveLocal();renderChips();const mk=parseMonthKey(row.date);if(mk){monthSelector.value=mk;userPickedMonth=true;}renderAll();postAction({action:"add_transaction",...row});tAmt.value="";tNote.value="";toast("Saved ✓");}
     function saveStitchIncome(){const amt=Number(sAmt.value||0);const cust=(sCust.value||"").trim();if(!cust||!amt)return;if(!state.savedCustomers.includes(cust))state.savedCustomers.push(cust);const k=`${cust} - ${sItem.value||"Stitch"}`;const row={_id:"tl-"+Date.now(),date:today,kind:"Income",orderKey:k,item:sItem.value||"Stitch",amount:amt};state.tailor.unshift(row);smOrder.value=k;saveLocal();renderChips();renderAll();postAction({action:"add_tailor_entry",...row,ref:k});sAmt.value="";toast("✓");}
     function saveStitchMaterial(){const amt=Number(smAmt.value||0);const item=(smItem.value||"").trim();if(!item||!amt)return;if(!DEFAULT_MATS.includes(item)&&!state.savedMaterials.includes(item))state.savedMaterials.push(item);const k=(smOrder.value||orderLookup.value||"Order").trim();const row={_id:"tl-"+Date.now(),date:today,kind:"Expense",orderKey:k,item,amount:amt};state.tailor.unshift(row);saveLocal();renderChips();renderAll();postAction({action:"add_tailor_entry",...row,ref:k});smAmt.value="";toast("✓");}
-
-    function saveRent(){
-      const r={_id:"rn-"+Date.now(),unit:rentUnit.value,tenant:rentTenant.value||"—",phone:rentPhone.value,emerg:rentEmerg.value,rent:Number(rentAmt.value||0),advance:Number(rentAdv.value||0),from:rentFrom.value||today,to:rentTo.value||"",cycle:rentCycle.value,incPct:rentIncPct.value||"",paint:rentPaint.value||"—",ebProc:rentEbProc.value||"—",members:draftMembers.map(m=>({...m})),agreeImg:tempFiles.agreeImg,aadhaarImg:tempFiles.aadhaarImg};
-      const idx=state.rents.findIndex(x=>x.unit===r.unit);
-      if(idx>=0)state.rents[idx]={...state.rents[idx],...r,agreeImg:r.agreeImg||state.rents[idx].agreeImg,aadhaarImg:r.aadhaarImg||state.rents[idx].aadhaarImg};else state.rents.unshift(r);
-      tempFiles={agreeImg:"",aadhaarImg:""};saveLocal();renderAll();toast("Property Saved ✓");
-    }
-    function addRentLedger(){
-      const m=rlMonth.value||today.slice(0,7);const rent=Number(rlRent.value||0);const water=Number(rlWater.value||0);const st=rlStatus.value;
-      const entry={_id:"rl-"+Date.now(),month:m,unit:rlUnit.value,rent,water,status:st};
-      state.rentLedger.unshift(entry);
-      if(st==="Paid"&&(rent+water)>0){
-        const tx={_id:"tx-"+Date.now(),date:m+"-01",type:"Income",category:`Rent (${entry.unit})`,amount:rent+water,note:`${m} • ${entry.status}`};
-        state.transactions.unshift(tx);postAction({action:"add_transaction",...tx});
-      }
-      saveLocal();renderAll();rlRent.value="";rlWater.value="";toast("Month Rent Recorded ✓");
-    }
+    function saveRent(){const r={_id:"rn-"+Date.now(),unit:rentUnit.value,tenant:rentTenant.value||"—",phone:rentPhone.value,emerg:rentEmerg.value,rent:Number(rentAmt.value||0),advance:Number(rentAdv.value||0),from:rentFrom.value||today,to:rentTo.value||"",cycle:rentCycle.value,incPct:rentIncPct.value||"",paint:rentPaint.value||"—",ebProc:rentEbProc.value||"—",members:draftMembers.map(m=>({...m})),agreeImg:tempFiles.agreeImg,aadhaarImg:tempFiles.aadhaarImg};const idx=state.rents.findIndex(x=>x.unit===r.unit);if(idx>=0)state.rents[idx]={...state.rents[idx],...r,agreeImg:r.agreeImg||state.rents[idx].agreeImg,aadhaarImg:r.aadhaarImg||state.rents[idx].aadhaarImg};else state.rents.unshift(r);tempFiles={agreeImg:"",aadhaarImg:""};saveLocal();renderAll();toast("Property Saved ✓");}
+    function addRentLedger(){const m=rlMonth.value||today.slice(0,7);const rent=Number(rlRent.value||0);const water=Number(rlWater.value||0);const st=rlStatus.value;const entry={_id:"rl-"+Date.now(),month:m,unit:rlUnit.value,rent,water,status:st};state.rentLedger.unshift(entry);if(st==="Paid"&&(rent+water)>0){const tx={_id:"tx-"+Date.now(),date:m+"-01",type:"Income",category:"House Rent",account:"House Rent A/c",amount:rent+water,note:`${entry.unit} • ${m}`};state.transactions.unshift(tx);postAction({action:"add_transaction",...tx});}saveLocal();renderAll();rlRent.value="";rlWater.value="";toast("Month Rent Recorded ✓");}
     function sendWA(phone,msg){if(!cleanPhone(phone))return toast("Add WhatsApp number first");window.open(waUrl(phone,msg),"_blank");}
     function sendEmergencyBroadcast(){const msg=emergText.value.trim();const picked=[...document.querySelectorAll(".em-chk:checked")].map(el=>el.value);if(!picked.length)return toast("Select recipient");picked.forEach((p,i)=>setTimeout(()=>window.open(waUrl(p,msg),"_blank"),i*600));}
     function saveGoal(){const amt=Number(gAmt.value||0);if(!gTitle.value||!amt)return;state.goals.unshift({_id:"gl-"+Date.now(),title:gTitle.value,amount:amt});saveLocal();renderAll();gTitle.value="";gAmt.value="";}
     function saveDietEntry(){if(!dFood.value)return;state.diet.unshift({_id:"dt-"+Date.now(),member:dMember.value,food:dFood.value,p:Number(dProt.value||0),f:Number(dFiber.value||0),c:Number(dCarbs.value||0),fat:Number(dFat.value||0)});saveLocal();renderDietCards();dFood.value="";toast("✓");}
+    function backupJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`narpavi-backup-${today}.json`;a.click();toast("Backup JSON downloaded ✓");}
 
     function renderAll(){
       langToggle.textContent=langTa?"தமிழ்: ON":"Tamil: OFF";langToggle.classList.toggle("on",langTa);
@@ -469,7 +447,7 @@
       const selM=monthSelector.value;
       const txns=selM==="ALL"?allTx:allTx.filter(x=>parseMonthKey(x.date)===selM);
       const q=(searchTxn.value||"").toLowerCase().trim();
-      const shown=q?txns.filter(x=>`${x.category} ${x.note} ${x.type}`.toLowerCase().includes(q)):txns;
+      const shown=q?txns.filter(x=>`${x.category} ${x.note} ${x.type} ${x.account}`.toLowerCase().includes(q)):txns;
 
       const inc=txns.filter(x=>String(x.type).toLowerCase()==="income").reduce((s,x)=>s+Number(x.amount||0),0);
       const exp=txns.filter(x=>String(x.type).toLowerCase()!=="income").reduce((s,x)=>s+Number(x.amount||0),0);
@@ -478,50 +456,51 @@
       kpiInc.textContent=fmtRs(inc);kpiExp.textContent=fmtRs(exp);kpiBal.textContent=fmtRs(inc-exp);kpiTailor.textContent=fmtRs(tEarn-tMat);
       monthSummary.textContent=`${selM==="ALL"?"All Months":selM} • ${shown.length} rows`;
 
-      const byCat={};txns.filter(x=>String(x.type).toLowerCase()!=="income").forEach(x=>{byCat[x.category||"General"]=(byCat[x.category||"General"]||0)+Number(x.amount||0);});
-      const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,6);const maxC=top[0]?.[1]||1;
-      catBars.innerHTML=top.map(([k,v])=>`<div class="cat-row"><div class="cat-meta"><span>${k}</span><span>${fmtRs(v)}</span></div><div class="track"><div class="fill" style="width:${Math.round((v/maxC)*100)}%"></div></div></div>`).join("")||"—";
+      const bud=Number(state.monthlyBudget||28000);
+      const left=bud-exp;
+      const pctLeft=bud>0?Math.max(0,Math.round((left/bud)*100)):0;
+      budgetSummaryText.textContent=`Budget ${fmtRs(bud)} • Spent ${fmtRs(exp)} • Left ${fmtRs(left)}`;
+      budgetRing.style.setProperty("--pct",pctLeft+"%");
+      budgetPct.innerHTML=`${pctLeft}%<br><small style="font-size:.58rem;color:#64748b">Left</small>`;
 
-      const alertMode=exp>inc;
+      const filteredForChart=txns.filter(x=>chartType==="Income"?String(x.type).toLowerCase()==="income":String(x.type).toLowerCase()!=="income");
+      const chartTotal=filteredForChart.reduce((s,x)=>s+Number(x.amount||0),0);
+      const byCat={};filteredForChart.forEach(x=>{byCat[x.category||"General"]=(byCat[x.category||"General"]||0)+Number(x.amount||0);});
+      const entries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+      const top5=entries.slice(0,5);
+      const otherVal=entries.slice(5).reduce((s,x)=>s+x[1],0);
+      const slices=otherVal>0?[...top5,["Other",otherVal]]:top5;
+
+      let deg=0;
+      const gradParts=slices.map(([,v],i)=>{const span=chartTotal?(v/chartTotal)*360:0;const s=`${PALETTE[i%PALETTE.length]} ${deg.toFixed(1)}deg ${(deg+span).toFixed(1)}deg`;deg+=span;return s;});
+      donutChart.style.background=gradParts.length?`conic-gradient(${gradParts.join(",")})`:"#e2e8f0";
+      donutCenter.innerHTML=`<small style="color:#64748b;font-size:.62rem">${chartType}</small><br>${fmtRs(chartTotal)}`;
+      donutLegend.innerHTML=slices.map(([k,v],i)=>{const pct=chartTotal?((v/chartTotal)*100).toFixed(1):"0.0";return `<div class="legend-item"><span><i class="dot" style="background:${PALETTE[i%PALETTE.length]}"></i><b>${k}</b></span><span>${pct}%</span></div>`; }).join("")||"<small style='color:#64748b'>No data</small>";
+
+      const maxC=entries[0]?.[1]||1;
+      catBars.innerHTML=entries.slice(0,6).map(([k,v])=>{const lim=BUDGET_LIMITS[k];const warn=lim&&v>lim*.8;return `<div class="cat-row"><div class="cat-meta"><span>${k} ${warn?`<span class="pill warn">Near Limit</span>`:""}</span><span>${fmtRs(v)}${lim?` / ${fmtRs(lim)}`:""}</span></div><div class="track"><div class="fill" style="width:${Math.min(100,Math.round((v/maxC)*100))}%"></div></div></div>`;}).join("")||"—";
+
+      const alertMode=exp>inc||(bud>0&&exp>bud);
       avatar3d.className="avatar-3d "+(advMode==="doc"?"doctor":alertMode?"alert":"");
       mouthCoach.setAttribute("d",alertMode&&advMode==="fin"?"M49 75 Q60 67 71 75":"M48 70 Q60 81 72 70");
-      advMsg.textContent=advMode==="fin"?(alertMode?`⚠️ ${selM} செலவு ${fmtRs(exp-inc)} அதிகம்`:`✅ ${selM} சேமிப்பு அருமை!`):advMode==="praise"?"🌟 சூப்பர் கணேஷ்! குடும்பம், தையல், வாடகை எல்லாம் ஒரே இடத்தில்!":"🩺 2.5–3L தண்ணீர், 7–8h தூக்கம், கீரை & புரதம் அவசியம்.";
-      advSub.textContent=advMode==="doc"?"சர்குரு & சங்கீதாவுக்கு pediatrician ஆலோசனை தொடரவும்.":"Every entry is PIN-protected & local-cached.";
+      advMsg.textContent=advMode==="fin"?(alertMode?`⚠️ ${selM} செலவு கவனிக்கவும் (${fmtRs(exp)})`:`✅ ${selM} budget healthy!`):advMode==="praise"?"🌟 சூப்பர் கணேஷ்! குடும்பம், தையல், வாடகை, சேமிப்பு எல்லாம் clear!":"🩺 2.5–3L தண்ணீர், 7–8h தூக்கம், கீரை & புரதம் அவசியம்.";
+      advSub.textContent=advMode==="doc"?"சர்குரு & சங்கீதாவுக்கு pediatrician ஆலோசனை தொடரவும்.":"PIN-protected • Free offline cache + Sheet sync.";
       spendAdvice.className="advise-box "+(alertMode?"advise-warn":"advise-good");
-      spendAdvice.textContent=alertMode?`⚠️ Top spend: ${top[0]?.[0]||"—"}`:"✅ Healthy balance";
+      spendAdvice.textContent=alertMode?`⚠️ Top ${chartType.toLowerCase()}: ${entries[0]?.[0]||"—"}`:"✅ On track";
 
-      txnBody.innerHTML=shown.slice(0,60).map(x=>`<tr><td>${x.date}</td><td><span class="pill ${String(x.type).toLowerCase()==="income"?"in":"ex"}">${x.type}</span></td><td>${x.category}</td><td>${fmtRs(x.amount)}</td><td>${x.note||"—"}</td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('transactions','${x._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('transactions','${x._id}')">🗑</button></div></td></tr>`).join("")||`<tr><td colspan="6">—</td></tr>`;
+      const accts=["Cash","Bank","House Rent A/c"];
+      acctCards.innerHTML=accts.map(a=>{const bal=allTx.filter(x=>(x.account||"Cash")===a).reduce((s,x)=>s+(String(x.type).toLowerCase()==="income"?Number(x.amount||0):-Number(x.amount||0)),0);return `<div class="acct-card"><small style="color:#64748b;font-weight:800">${a}</small><div style="font-size:1.05rem;font-weight:800;margin-top:4px">${fmtRs(bal)}</div></div>`;}).join("");
+
+      txnBody.innerHTML=shown.slice(0,60).map(x=>`<tr><td>${x.date}</td><td><span class="pill ${String(x.type).toLowerCase()==="income"?"in":"ex"}">${x.type}</span></td><td>${x.category}</td><td>${x.account||"Cash"}</td><td>${fmtRs(x.amount)}</td><td>${x.note||"—"}</td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('transactions','${x._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('transactions','${x._id}')">🗑</button></div></td></tr>`).join("")||`<tr><td colspan="7">—</td></tr>`;
 
       const orders=[...new Set((state.tailor||[]).map(x=>x.orderKey).filter(Boolean))];
       orderLookup.innerHTML=`<option value="">-- Order --</option>`+orders.map(o=>`<option>${o}</option>`).join("");
       if(orders.length&&!orderLookup.value)orderLookup.value=orders[0];
       renderOrderLookup();
       tailorBody.innerHTML=(state.tailor||[]).slice(0,30).map(x=>`<tr><td>${x.date}</td><td><span class="pill ${x.kind==="Income"?"in":"warn"}">${x.kind}</span></td><td>${x.orderKey||"—"}</td><td>${x.item}</td><td>${fmtRs(x.amount)}</td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('tailor','${x._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('tailor','${x._id}')">🗑</button></div></td></tr>`).join("");
-
       rentLedgerBody.innerHTML=(state.rentLedger||[]).map(l=>`<tr><td>${l.month}</td><td>${l.unit}</td><td>${fmtRs(l.rent)}</td><td>${fmtRs(l.water)}</td><td><span class="pill ${l.status==="Paid"?"in":"warn"}">${l.status}</span></td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('rentLedger','${l._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('rentLedger','${l._id}')">🗑</button></div></td></tr>`).join("")||`<tr><td colspan="6">No month-wise rent entries yet</td></tr>`;
-
-      propCards.innerHTML=(state.rents||[]).map(r=>{
-        const mHtml=(r.members||[]).map(m=>`<span class="member-tag">👤 ${m.name}${m.aadhaar?` • 🪪 ${m.aadhaar}`:""}</span>`).join("");
-        return `<div class="prop-card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><b>🏠 ${r.unit}</b><span class="pill in">${r.cycle||"Yearly"}</span></div>
-          <div style="font-size:.8rem;color:#334155;margin-top:4px">
-            Tenant: <b>${r.tenant}</b> | Rent: <b>${fmtRs(r.rent)}</b> | Advance: <b>${fmtRs(r.advance)}</b> | Increment: <b>${r.incPct||"—"}</b><br>
-            Agreement: <b>${r.from||"—"}</b> → <b>${r.to||"—"}</b> | Paint: ${r.paint} | EB: ${r.ebProc} | Emergency: ${r.emerg||"—"}
-          </div>
-          <div style="margin-top:6px">${mHtml||"<small style='color:#64748b'>No members listed</small>"}</div>
-          <div style="display:flex;gap:8px;margin-top:6px">${r.agreeImg?`<img class="thumb" src="${r.agreeImg}" title="Agreement"/>`:""}${r.aadhaarImg?`<img class="thumb" src="${r.aadhaarImg}" title="Aadhaar"/>`:""}</div>
-          <div class="wa-bar">
-            <button class="btn btn-wa btn-xs" onclick="sendWA('${r.phone}','🌟 வணக்கம் ${r.tenant}! நல்ல நாளாக அமையட்டும்!')">🌟 Motivate</button>
-            <button class="btn btn-mint btn-xs" onclick="sendWA('${r.phone}','🛡️ House Safety: கதவு/கேட் & EB switch சரிபார்க்கவும்.')">🛡️ Safety</button>
-            <button class="btn btn-soft btn-xs" onclick="sendWA('${r.phone}','🧹 Cleaning Safety: சுற்றுப்புறம் சுத்தமாக வைத்திருக்கவும்.')">🧹 Cleaning</button>
-            <button class="btn btn-grad btn-xs" onclick="sendWA('${r.phone}','💰 Reminder: ${r.unit} வாடகை ${fmtRs(r.rent)} (${r.cycle}).')">💰 Rent</button>
-            <button class="btn btn-soft btn-xs" onclick="requestEdit('rents','${r._id}')">✏️</button>
-          </div>
-        </div>`;
-      }).join("");
-
+      propCards.innerHTML=(state.rents||[]).map(r=>{const mHtml=(r.members||[]).map(m=>`<span class="member-tag">👤 ${m.name}${m.aadhaar?` • 🪪 ${m.aadhaar}`:""}</span>`).join("");return `<div class="prop-card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🏠 ${r.unit}</b><span class="pill in">${r.cycle||"Yearly"}</span></div><div style="font-size:.8rem;color:#334155;margin-top:4px">Tenant: <b>${r.tenant}</b> | Rent: <b>${fmtRs(r.rent)}</b> | Advance: <b>${fmtRs(r.advance)}</b> | Inc: <b>${r.incPct||"—"}</b><br>Agreement: <b>${r.from||"—"}</b> → <b>${r.to||"—"}</b> | Paint: ${r.paint} | EB: ${r.ebProc} | Emergency: ${r.emerg||"—"}</div><div style="margin-top:6px">${mHtml||"<small style='color:#64748b'>No members listed</small>"}</div><div style="display:flex;gap:8px;margin-top:6px">${r.agreeImg?`<img class="thumb" src="${r.agreeImg}"/>`:""}${r.aadhaarImg?`<img class="thumb" src="${r.aadhaarImg}"/>`:""}</div><div class="wa-bar"><button class="btn btn-wa btn-xs" onclick="sendWA('${r.phone}','🌟 வணக்கம் ${r.tenant}! நல்ல நாளாக அமையட்டும்!')">🌟 Motivate</button><button class="btn btn-mint btn-xs" onclick="sendWA('${r.phone}','🛡️ House Safety: கதவு/கேட் & EB switch சரிபார்க்கவும்.')">🛡️ Safety</button><button class="btn btn-soft btn-xs" onclick="sendWA('${r.phone}','🧹 Cleaning Safety: சுற்றுப்புறம் சுத்தமாக வைத்திருக்கவும்.')">🧹 Cleaning</button><button class="btn btn-grad btn-xs" onclick="sendWA('${r.phone}','💰 Reminder: ${r.unit} வாடகை ${fmtRs(r.rent)}.')">💰 Rent</button><button class="btn btn-soft btn-xs" onclick="requestEdit('rents','${r._id}')">✏️</button></div></div>`;}).join("");
       emergChecks.innerHTML=(state.rents||[]).filter(r=>r.phone).map(r=>`<label style="background:#f8fafc;border:1px solid #e2e8f0;padding:6px 10px;border-radius:999px;font-size:.76rem;font-weight:700"><input type="checkbox" class="em-chk" value="${r.phone}" checked/> ${r.unit} (${r.tenant})</label>`).join("")||`<small style="color:#64748b">Add tenant WhatsApp numbers above</small>`;
-
       goalBody.innerHTML=(state.goals||[]).map(g=>`<tr><td>${g.title}</td><td>${fmtRs(g.amount)}</td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('goals','${g._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('goals','${g._id}')">🗑</button></div></td></tr>`).join("");
       familyCards.innerHTML=MEMBERS.map(m=>`<div class="member-card"><b>${m.name}</b> • ${calcAge(m.dob)} • ${m.height} • ${m.weight}</div>`).join("");
       renderDietCards();
@@ -530,7 +509,7 @@
     function statusTag(v,t){if(v<t*.7)return"Low";if(v>t*1.15)return"High";return"OK";}
     function renderDietCards(){dietCards.innerHTML=MEMBERS.map(m=>{const logs=state.diet.filter(x=>x.member===m.name);const sum=logs.reduce((a,x)=>({p:a.p+x.p,f:a.f+x.f,c:a.c+x.c,fat:a.fat+x.fat}),{p:0,f:0,c:0,fat:0});return `<div class="card"><h2>${m.name} <span class="pill in">${calcAge(m.dob)}</span></h2><div class="macro-grid"><div class="macro-box"><b>Protein</b><br>${sum.p}/${m.target.p}g (${statusTag(sum.p,m.target.p)})</div><div class="macro-box"><b>Fiber</b><br>${sum.f}/${m.target.f}g (${statusTag(sum.f,m.target.f)})</div><div class="macro-box"><b>Carbs</b><br>${sum.c}/${m.target.c}g (${statusTag(sum.c,m.target.c)})</div><div class="macro-box"><b>Fat</b><br>${sum.fat}/${m.target.fat}g (${statusTag(sum.fat,m.target.fat)})</div></div></div>`;}).join("");}
     function copyReport(){navigator.clipboard?.writeText(`Narpavi (${monthSelector.value}): ${kpiInc.textContent} / ${kpiExp.textContent} / ${kpiBal.textContent}`);toast("Copied ✓");}
-    function exportAllCSV(){const rows=[["Date","Type","Category","Amount","Note"],...(state.transactions||[]).map(x=>[x.date,x.type,x.category,x.amount,x.note])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download=`narpavi-v14-${today}.csv`;a.click();}
+    function exportAllCSV(){const rows=[["Date","Type","Category","Account","Amount","Note"],...(state.transactions||[]).map(x=>[x.date,x.type,x.category,x.account||"Cash",x.amount,x.note])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download=`narpavi-v15-${today}.csv`;a.click();}
   </script>
 </body>
 </html>
