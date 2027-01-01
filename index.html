@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Narpavi Money & Life Hub v11.0</title>
+  <title>Narpavi Money & Life Hub v12.0</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ec4899" />
   <style>
-    :root{--card:#fff;--ink:#0f172a;--muted:#64748b;--pink:#ec4899;--amber:#f59e0b;--emerald:#10b981;--indigo:#6366f1;--danger:#ef4444;--shadow:0 14px 32px rgba(99,102,241,.14)}
+    :root{--card:rgba(255,255,255,.92);--ink:#0f172a;--muted:#64748b;--pink:#ec4899;--amber:#f59e0b;--emerald:#10b981;--indigo:#6366f1;--danger:#ef4444;--shadow:0 16px 36px rgba(99,102,241,.14)}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 10% 0%,#fde68a 0%,transparent 36%),radial-gradient(circle at 92% 6%,#fbcfe8 0%,transparent 40%),radial-gradient(circle at 50% 100%,#bae6fd 0%,transparent 45%),linear-gradient(180deg,#f8fafc 0%,#eef2ff 55%,#fdf2f8 100%);color:var(--ink);min-height:100vh;padding-bottom:106px;overflow-x:hidden}
-    .lock,.modal-bg{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:18px;background:rgba(15,23,42,.48);backdrop-filter:blur(6px)}
+    body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 8% 0%,#fde68a 0%,transparent 38%),radial-gradient(circle at 92% 4%,#fbcfe8 0%,transparent 42%),radial-gradient(circle at 50% 100%,#a5f3fc 0%,transparent 48%),linear-gradient(160deg,#fff7ed 0%,#eef2ff 52%,#fdf2f8 100%);color:var(--ink);min-height:100vh;padding-bottom:104px;overflow-x:hidden}
+    .lock,.modal-bg{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:18px;background:rgba(15,23,42,.45);backdrop-filter:blur(6px)}
     .lock{display:grid;background:linear-gradient(135deg,#fef3c7,#e0e7ff,#fce7f3);backdrop-filter:none}
-    .lock-box,.modal-box{width:100%;max-width:390px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.24)}
+    .lock-box,.modal-box{width:100%;max-width:390px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.22)}
     .lock-box{text-align:center}
     .wrap{max-width:1160px;margin:0 auto;padding:0 10px}
-    .hero{margin:10px 0 8px;padding:15px;border-radius:24px;color:#fff;background:linear-gradient(125deg,#f59e0b 0%,#ec4899 52%,#6366f1 100%);box-shadow:0 16px 34px rgba(236,72,153,.26);display:flex;flex-direction:column;gap:10px}
+    .hero{margin:10px 0 8px;padding:14px 16px;border-radius:24px;color:#fff;background:linear-gradient(125deg,#f59e0b 0%,#ec4899 50%,#6366f1 100%);box-shadow:0 16px 34px rgba(236,72,153,.28);display:flex;flex-direction:column;gap:10px}
     .hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .hero h1{margin:0;font-size:1.08rem}
+    .hero h1{margin:0;font-size:1.08rem;line-height:1.2}
     .status{font-size:.74rem;opacity:.96;margin-top:2px}
-    .hero-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-    .month-sel{border:0;border-radius:999px;padding:6px 12px;font-size:.76rem;font-weight:800;background:#fff;color:#0f172a;cursor:pointer}
-    .lang-pill{border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:6px 12px;font-size:.76rem;font-weight:800;cursor:pointer}
+    .hero-controls{display:flex;gap:6px;align-items:center}
+    .month-sel{border:0;border-radius:999px;padding:7px 12px;font-size:.76rem;font-weight:800;background:#fff;color:#0f172a;cursor:pointer}
+    .lang-pill{border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap}
     .lang-pill.on{background:#fff;color:#0f172a}
     .hero-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-    .coach-3d{background:linear-gradient(135deg,#fff 0%,#fffbeb 55%,#fdf2f8 100%);border:1px solid #e2e8f0;border-radius:22px;padding:11px 12px;margin:8px 0;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow)}
-    .coach-body{flex:1;min-width:0}
-    .coach-tag{font-size:.69rem;font-weight:900;color:#be185d}
-    .coach-msg{font-size:.84rem;font-weight:800;color:#0f172a;margin-top:2px}
-    .coach-tip{font-size:.74rem;color:#334155;margin-top:2px}
-    .avatar-3d{width:66px;height:66px;flex:0 0 66px;border-radius:20px;background:radial-gradient(circle at 30% 22%,#7dd3fc,#4f46e5 78%);display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 20px rgba(79,70,229,.25)}
+    .advisor{background:var(--card);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:12px 14px;margin:8px 0;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+    .avatar-3d{width:64px;height:64px;flex:0 0 64px;border-radius:20px;background:radial-gradient(circle at 30% 22%,#7dd3fc,#4f46e5 78%);display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 20px rgba(79,70,229,.25)}
     .avatar-3d.alert{background:radial-gradient(circle at 30% 22%,#fda4af,#e11d48 80%)}
+    .avatar-3d.doctor{background:radial-gradient(circle at 30% 22%,#6ee7b7,#0d9488 80%)}
+    .adv-body{flex:1;min-width:0}
+    .adv-mode{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+    .m-pill{border:0;border-radius:999px;padding:3px 9px;font-size:.69rem;font-weight:800;cursor:pointer;background:#f1f5f9;color:#334155}
+    .m-pill.active{background:#0f172a;color:#fff}
+    .adv-msg{font-size:.85rem;font-weight:800;color:#0f172a;line-height:1.35}
+    .adv-sub{font-size:.75rem;color:#475569;margin-top:2px}
     .btn{border:0;border-radius:12px;padding:8px 11px;font-weight:700;cursor:pointer;background:#0f172a;color:#fff;font-size:.78rem}
     .btn-grad{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
     .btn-mint{background:linear-gradient(90deg,#10b981,#06b6d4);color:#fff}
@@ -38,20 +41,20 @@
     .btn-danger{background:#fee2e2;color:#991b1b}
     .btn-xs{padding:4px 7px;font-size:.7rem;border-radius:7px}
     .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-    .seg button{padding:9px;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;font-weight:800;font-size:.82rem;cursor:pointer;color:#334155}
+    .seg button{padding:9px;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;font-weight:800;font-size:.82rem;cursor:pointer}
     .seg button.exp.active{background:#fee2e2;border-color:#ef4444;color:#991b1b}
     .seg button.inc.active{background:#dcfce7;border-color:#10b981;color:#166534}
     .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 9px}
-    .c-chip{border:0;border-radius:999px;padding:6px 11px;font-size:.75rem;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 4px 10px rgba(15,23,42,.12);transition:.15s transform}
-    .c-chip.selected{outline:3px solid #0f172a;transform:scale(1.04)}
+    .c-chip{border:0;border-radius:999px;padding:6px 11px;font-size:.75rem;font-weight:800;cursor:pointer;color:#fff}
+    .c-chip.selected{outline:3px solid #0f172a}
     .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
     @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
-    .kpi{background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid #f1f5f9}
+    .kpi{background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid #fff}
     .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
     .kpi.inc::before{background:var(--emerald)}.kpi.exp::before{background:var(--danger)}.kpi.bal::before{background:var(--indigo)}.kpi.rem::before{background:var(--amber)}
     .kpi small{color:var(--muted);font-weight:800;font-size:.66rem;text-transform:uppercase;display:block}
     .kpi b{display:block;font-size:1.12rem;margin-top:3px;font-variant-numeric:tabular-nums}
-    .card{background:var(--card);border-radius:22px;padding:15px;margin:8px 0;box-shadow:var(--shadow);border:1px solid #f1f5f9}
+    .card{background:var(--card);backdrop-filter:blur(12px);border-radius:22px;padding:15px;margin:8px 0;box-shadow:var(--shadow);border:1px solid #fff}
     .card h2{margin:0 0 10px;font-size:.98rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
     .grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:10px}
     @media(max-width:800px){.grid2{grid-template-columns:1fr}}
@@ -84,7 +87,7 @@
   <div class="lock" id="lockScreen">
     <div class="lock-box">
       <div style="font-size:2.2rem">🔐</div>
-      <h2 style="margin:6px 0 4px">Narpavi Hub v11.0</h2>
+      <h2 style="margin:6px 0 4px">Narpavi Hub v12.0</h2>
       <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN (1234)" style="text-align:center;margin:10px 0" />
       <button class="btn btn-grad" style="width:100%" onclick="unlockApp()">Unlock</button>
     </div>
@@ -110,11 +113,11 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>✨ Narpavi Money & Life Hub v11.0</h1>
-          <div class="status"><span id="syncStatus">Ready</span> • <span id="monthCompare"></span></div>
+          <h1>✨ Narpavi Money & Life Hub v12.0</h1>
+          <div class="status"><span id="syncStatus">Ready</span> • <span id="monthSummary"></span></div>
         </div>
         <div class="hero-controls">
-          <select class="month-sel" id="monthSelector" onchange="renderAll()"></select>
+          <select class="month-sel" id="monthSelector" onchange="onMonthSelect()"></select>
           <button class="lang-pill on" id="langToggle" onclick="toggleLang()">தமிழ்: ON</button>
         </div>
       </div>
@@ -126,9 +129,10 @@
       </div>
     </header>
 
-    <div class="coach-3d">
+    <!-- Best Advisor: Finance + Praise + Doctor -->
+    <div class="advisor">
       <div class="avatar-3d" id="avatar3d" aria-hidden="true">
-        <svg width="60" height="60" viewBox="0 0 100 100">
+        <svg width="58" height="58" viewBox="0 0 100 100">
           <defs><radialGradient id="skin3d" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fed7aa"/><stop offset="52%" stop-color="#c27849"/><stop offset="100%" stop-color="#5c2d16"/></radialGradient></defs>
           <path d="M14 98 C18 74, 82 74, 86 98 Z" fill="#1e293b"/><polygon points="44,76 50,94 56,76" fill="#f59e0b"/>
           <path d="M26 42 C26 16, 74 16, 74 42 C74 61, 64 76, 50 78 C36 76, 26 61, 26 42 Z" fill="url(#skin3d)"/>
@@ -140,30 +144,31 @@
           <path id="mouthCoach" d="M39 65 Q50 73 61 65" fill="none" stroke="#fff7ed" stroke-width="2.8" stroke-linecap="round"/>
         </svg>
       </div>
-      <div class="coach-body">
-        <div class="coach-tag" id="coachTag">3D ஸ்மார்ட் கோச்</div>
-        <div class="coach-msg" id="coachMsg"></div>
-        <div class="coach-tip" id="coachTip"></div>
+      <div class="adv-body">
+        <div class="adv-mode">
+          <button class="m-pill active" id="modeFin" onclick="setAdvMode('fin')">💼 Advisor</button>
+          <button class="m-pill" id="modePraise" onclick="setAdvMode('praise')">🌟 Praise</button>
+          <button class="m-pill" id="modeDoc" onclick="setAdvMode('doc')">🩺 Doctor</button>
+        </div>
+        <div class="adv-msg" id="advMsg"></div>
+        <div class="adv-sub" id="advSub"></div>
       </div>
-      <button class="btn btn-soft" onclick="cycleCoach()">💬 டிப்</button>
     </div>
 
     <section class="kpis">
-      <div class="kpi inc"><small id="lblInc">மொத்த வரவு</small><b id="kpiInc">Rs.0</b></div>
-      <div class="kpi exp"><small id="lblExp">மொத்த செலவு</small><b id="kpiExp">Rs.0</b></div>
-      <div class="kpi bal"><small id="lblBal">இருப்பு</small><b id="kpiBal">Rs.0</b></div>
-      <div class="kpi rem"><small id="lblTailor">சங்கீதா லாபம்</small><b id="kpiTailor">Rs.0</b></div>
+      <div class="kpi inc"><small>Income</small><b id="kpiInc">Rs.0</b></div>
+      <div class="kpi exp"><small>Expense</small><b id="kpiExp">Rs.0</b></div>
+      <div class="kpi bal"><small>Balance</small><b id="kpiBal">Rs.0</b></div>
+      <div class="kpi rem"><small>Tailor Profit</small><b id="kpiTailor">Rs.0</b></div>
     </section>
 
-    <!-- MONEY TAB -->
     <section id="tab-money" class="tab active">
       <div class="grid2">
         <div class="card">
-          <h2>📊 Month Breakdown</h2>
+          <h2>📊 Selected Month Breakdown</h2>
           <div id="catBars"></div>
           <div id="spendAdvice" class="advise-box advise-good"></div>
         </div>
-
         <div class="card">
           <h2>⚡ Quick Entry (1-Tap)</h2>
           <div class="seg">
@@ -184,12 +189,11 @@
       </div>
 
       <div class="card">
-        <h2>📋 Selected Month Entries <input id="searchTxn" oninput="renderAll()" placeholder="Search category/note..." style="max-width:220px;padding:6px 10px;font-size:.78rem"/></h2>
+        <h2>📋 Selected Month History <input id="searchTxn" oninput="renderAll()" placeholder="Search..." style="max-width:200px;padding:6px 10px;font-size:.78rem"/></h2>
         <div style="overflow:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="txnBody"></tbody></table></div>
       </div>
     </section>
 
-    <!-- TAILOR -->
     <section id="tab-tailor" class="tab">
       <div class="card">
         <h2>🧵 சங்கீதா தையல் (Multi-Item Order)</h2>
@@ -203,7 +207,6 @@
       </div>
     </section>
 
-    <!-- RENT -->
     <section id="tab-rent" class="tab">
       <div class="card">
         <h2>🏠🏪 Ground Floor House 1, 1st Floor & Shop</h2>
@@ -216,18 +219,15 @@
       </div>
     </section>
 
-    <!-- VAULT -->
     <section id="tab-goals" class="tab">
       <div class="card"><h2>🎯 Vault</h2><div class="grid"><input id="gTitle" placeholder="Goal / Bill"/><input id="gAmt" type="number" placeholder="Rs."/></div><button class="btn btn-mint" style="width:100%;margin-top:10px" onclick="saveGoal()">Add</button><div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Title</th><th>Amount</th><th>Action</th></tr></thead><tbody id="goalBody"></tbody></table></div></div>
     </section>
 
-    <!-- DIET -->
     <section id="tab-diet" class="tab">
       <div class="card"><h2>🥗 Smart Diet & Macro Analyzer</h2><div class="grid"><select id="dMember" onchange="renderDietCards()"><option>Ganeshkumar Selvaraj</option><option>Sangeetha</option><option>Sarguru</option></select><input id="dFood" placeholder="Food"/><input id="dProt" type="number" placeholder="Protein g"/><input id="dFiber" type="number" placeholder="Fiber g"/><input id="dCarbs" type="number" placeholder="Carbs g"/><input id="dFat" type="number" placeholder="Fat g"/></div><button class="btn btn-grad" style="width:100%;margin-top:10px" onclick="saveDietEntry()">Log Food</button></div>
       <div id="dietCards"></div>
     </section>
 
-    <!-- FAMILY -->
     <section id="tab-family" class="tab"><div class="card"><h2>👨‍👩‍👧‍👦 Family Profiles</h2><div id="familyCards"></div></div></section>
   </div>
 
@@ -248,7 +248,7 @@
     const DEFAULT_CATS=["EB","Rent","Grocery","Petrol","Water","Food","Medical","Salary"];
 
     let langTa=(localStorage.getItem("narpavi_lang")??"1")==="1";
-    let currentType="Expense", pinVerifiedUntil=0, pendingAuth=null, editingRef=null, lastDeleted=null, userPickedMonth=false;
+    let advMode="fin", currentType="Expense", pinVerifiedUntil=0, pendingAuth=null, editingRef=null, lastDeleted=null, userPickedMonth=false;
 
     const MEMBERS=[
       {name:"Ganeshkumar Selvaraj",dob:"1993-09-11",height:"6 ft",weight:"80 kg",target:{p:95,f:35,c:260,fat:65}},
@@ -258,25 +258,31 @@
     const today=new Date().toISOString().slice(0,10);
     tDate.value=today;
 
-    let state=JSON.parse(localStorage.getItem("narpavi_v11_cache")||localStorage.getItem("narpavi_v10_cache")||"{}");
+    let state=JSON.parse(localStorage.getItem("narpavi_v12_cache")||localStorage.getItem("narpavi_v11_cache")||"{}");
     state.transactions=(state.transactions||[]).map((x,i)=>({...x,_id:x._id||"tx-"+i}));
     state.tailor=(state.tailor||[]).map((x,i)=>({...x,_id:x._id||"tl-"+i}));
-    state.rents=(state.rents||[
-      {_id:"rn-1",unit:"Ground Floor - House 1",tenant:"—",advance:0,rent:0,water:0,status:"Pending"},
-      {_id:"rn-2",unit:"1st Floor - House 2",tenant:"—",advance:0,rent:0,water:0,status:"Pending"},
-      {_id:"rn-3",unit:"Shop - Commercial",tenant:"—",advance:0,rent:0,water:0,status:"Pending"}
-    ]);
+    state.rents=(state.rents||[{_id:"rn-1",unit:"Ground Floor - House 1",tenant:"—",advance:0,rent:0,water:0,status:"Pending"},{_id:"rn-2",unit:"1st Floor - House 2",tenant:"—",advance:0,rent:0,water:0,status:"Pending"},{_id:"rn-3",unit:"Shop - Commercial",tenant:"—",advance:0,rent:0,water:0,status:"Pending"}]);
     state.goals=state.goals||[];
     state.diet=state.diet||[{_id:"dt-1",member:"Ganeshkumar Selvaraj",food:"Idli + Sambar",p:24,f:8,c:62,fat:10}];
     state.customCats=state.customCats||[];
 
     const fmtRs=(n)=>`Rs.${Number(n||0).toLocaleString("en-IN")}`;
-    const monthKey=(d)=>String(d||"").slice(0,7);
+    function parseMonthKey(val){
+      const s=String(val||"").trim();
+      if(/^\d{4}-\d{2}/.test(s)) return s.slice(0,7);
+      const m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if(m) return `${m[3]}-${m[2].padStart(2,"0")}`;
+      const d=new Date(s);
+      if(!isNaN(d)) return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+      return "";
+    }
 
     if(sessionStorage.getItem("narpavi_unlocked")==="1"){lockScreen.style.display="none";renderChips();renderAll();syncAll();}else{renderChips();renderAll();}
 
+    function setAdvMode(m){advMode=m;modeFin.classList.toggle("active",m==="fin");modePraise.classList.toggle("active",m==="praise");modeDoc.classList.toggle("active",m==="doc");renderAll();}
+    function onMonthSelect(){userPickedMonth=true;renderAll();}
     function setType(tp){currentType=tp;segExp.classList.toggle("active",tp==="Expense");segInc.classList.toggle("active",tp==="Income");}
-    function onDateChange(){const mk=monthKey(tDate.value);if(mk&&[...monthSelector.options].some(o=>o.value===mk)){monthSelector.value=mk;userPickedMonth=true;renderAll();}}
+    function onDateChange(){const mk=parseMonthKey(tDate.value);if(mk&&[...monthSelector.options].some(o=>o.value===mk)){monthSelector.value=mk;userPickedMonth=true;renderAll();}}
     function calcAge(dob){const b=new Date(dob),n=new Date(),m=(n.getFullYear()-b.getFullYear())*12+(n.getMonth()-b.getMonth());if(m<12)return langTa?`${Math.max(1,m)} மாதம்`:`${Math.max(1,m)} mo`;return langTa?`${Math.floor(m/12)} வயது`:`${Math.floor(m/12)} yrs`;}
     function toggleLang(){langTa=!langTa;localStorage.setItem("narpavi_lang",langTa?"1":"0");renderAll();}
     function unlockApp(){if(pinInput.value===PIN){sessionStorage.setItem("narpavi_unlocked","1");pinVerifiedUntil=Date.now()+300000;lockScreen.style.display="none";renderAll();syncAll();}else toast("Wrong PIN");}
@@ -284,10 +290,7 @@
     function openTab(n){document.querySelectorAll(".tab").forEach(s=>s.classList.remove("active"));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===n));document.getElementById("tab-"+n).classList.add("active");}
     function toast(m,canUndo=false){toastMsg.textContent=m;undoBtn.style.display=canUndo?"inline-block":"none";const el=document.getElementById("toast");el.style.display="flex";clearTimeout(window.__t);window.__t=setTimeout(()=>{el.style.display="none";lastDeleted=null;},canUndo?6000:2400);}
 
-    function renderChips(){
-      const all=[...new Set([...DEFAULT_CATS,...(state.customCats||[])])];
-      catChips.innerHTML=all.map((c,i)=>`<button type="button" class="c-chip ${tCat.value===c?"selected":""}" style="background:${PALETTE[i%PALETTE.length]}" onclick="pickCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join("");
-    }
+    function renderChips(){const all=[...new Set([...DEFAULT_CATS,...(state.customCats||[])])];catChips.innerHTML=all.map((c,i)=>`<button type="button" class="c-chip ${tCat.value===c?"selected":""}" style="background:${PALETTE[i%PALETTE.length]}" onclick="pickCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join("");}
     function pickCat(c){tCat.value=c;renderChips();}
 
     function runWithPin(label,fn){if(Date.now()<pinVerifiedUntil){fn();return;}pendingAuth=fn;authPinInput.value="";pinModalTitle.textContent=`🔐 ${label} (1234)`;pinModal.style.display="grid";authPinInput.focus();}
@@ -318,29 +321,19 @@
       const s=document.createElement("script");s.src=`${url}&callback=${cb}`;s.onerror=()=>{syncStatus.textContent="Cache";};document.body.appendChild(s);
     }
     async function postAction(payload){try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,key:KEY})});}catch(e){}}
-    function saveLocal(){localStorage.setItem("narpavi_v11_cache",JSON.stringify(state));}
+    function saveLocal(){localStorage.setItem("narpavi_v12_cache",JSON.stringify(state));}
 
-    function saveTxn(){
-      const amt=Number(tAmt.value||0);if(!amt)return;
-      const cat=(tCat.value||"General").trim();
-      if(!DEFAULT_CATS.includes(cat)&&!(state.customCats||[]).includes(cat)){state.customCats.push(cat);renderChips();}
-      const row={_id:"tx-"+Date.now(),date:tDate.value||today,type:currentType,category:cat,amount:amt,note:tNote.value};
-      state.transactions.unshift(row);saveLocal();
-      const mk=monthKey(row.date);if(mk){monthSelector.value=mk;userPickedMonth=true;}
-      renderAll();postAction({action:"add_transaction",...row});tAmt.value="";tNote.value="";toast("Saved + Button ✓");
-    }
+    function saveTxn(){const amt=Number(tAmt.value||0);if(!amt)return;const cat=(tCat.value||"General").trim();if(!DEFAULT_CATS.includes(cat)&&!(state.customCats||[]).includes(cat)){state.customCats.push(cat);renderChips();}const row={_id:"tx-"+Date.now(),date:tDate.value||today,type:currentType,category:cat,amount:amt,note:tNote.value};state.transactions.unshift(row);saveLocal();const mk=parseMonthKey(row.date);if(mk){monthSelector.value=mk;userPickedMonth=true;}renderAll();postAction({action:"add_transaction",...row});tAmt.value="";tNote.value="";toast("Saved + Button ✓");}
     function saveStitchIncome(){const amt=Number(sAmt.value||0);if(!amt)return;const k=`${sCust.value||"Customer"} - ${sItem.value||"Stitch"}`;const row={_id:"tl-"+Date.now(),date:today,kind:"Income",orderKey:k,item:sItem.value||"Stitch",amount:amt};state.tailor.unshift(row);smOrder.value=k;saveLocal();renderAll();postAction({action:"add_tailor_entry",...row,ref:k});sAmt.value="";toast("✓");}
     function saveStitchMaterial(){const amt=Number(smAmt.value||0);if(!amt)return;const k=smOrder.value||orderLookup.value||"Order";const row={_id:"tl-"+Date.now(),date:today,kind:"Expense",orderKey:k,item:smItem.value||"Material",amount:amt};state.tailor.unshift(row);saveLocal();renderAll();postAction({action:"add_tailor_entry",...row,ref:k});smAmt.value="";toast("✓");}
     function saveRent(){const r={_id:"rn-"+Date.now(),unit:rentUnit.value,tenant:rentTenant.value||"—",advance:Number(rentAdv.value||0),rent:Number(rentAmt.value||0),water:Number(rentWater.value||0),status:rentStatus.value};const idx=state.rents.findIndex(x=>x.unit===r.unit);if(idx>=0)state.rents[idx]={...state.rents[idx],...r};else state.rents.unshift(r);if(r.status==="Paid"&&r.rent>0){const inc={_id:"tx-"+Date.now(),date:today,type:"Income",category:`Rent (${r.unit})`,amount:r.rent,note:r.tenant};state.transactions.unshift(inc);postAction({action:"add_transaction",...inc});}saveLocal();renderAll();postAction({action:"add_rent_record",...r,joined:today,eb:"Meter"});toast("✓");}
     function saveGoal(){const amt=Number(gAmt.value||0);if(!gTitle.value||!amt)return;state.goals.unshift({_id:"gl-"+Date.now(),title:gTitle.value,amount:amt});saveLocal();renderAll();gTitle.value="";gAmt.value="";}
     function saveDietEntry(){if(!dFood.value)return;state.diet.unshift({_id:"dt-"+Date.now(),member:dMember.value,food:dFood.value,p:Number(dProt.value||0),f:Number(dFiber.value||0),c:Number(dCarbs.value||0),fat:Number(dFat.value||0)});saveLocal();renderDietCards();dFood.value="";toast("✓");}
 
-    let cIdx=0;function cycleCoach(){cIdx=(cIdx+1)%3;renderAll();}
-
     function renderAll(){
       langToggle.textContent=langTa?"தமிழ்: ON":"Tamil: OFF";langToggle.classList.toggle("on",langTa);
       const allTx=state.transactions||[];
-      const months=[...new Set(allTx.map(x=>monthKey(x.date)).filter(Boolean))].sort().reverse();
+      const months=[...new Set(allTx.map(x=>parseMonthKey(x.date)).filter(Boolean))].sort().reverse();
       const prevM=monthSelector.value;
       monthSelector.innerHTML=`<option value="ALL">${langTa?"எல்லா மாதம்":"All Months"}</option>`+months.map(m=>`<option value="${m}">${m}</option>`).join("");
       if(userPickedMonth&&prevM&&[...monthSelector.options].some(o=>o.value===prevM)) monthSelector.value=prevM;
@@ -348,7 +341,7 @@
       else monthSelector.value="ALL";
 
       const selM=monthSelector.value;
-      const txns=selM==="ALL"?allTx:allTx.filter(x=>monthKey(x.date)===selM);
+      const txns=selM==="ALL"?allTx:allTx.filter(x=>parseMonthKey(x.date)===selM);
       const q=(searchTxn.value||"").toLowerCase().trim();
       const shown=q?txns.filter(x=>`${x.category} ${x.note} ${x.type}`.toLowerCase().includes(q)):txns;
 
@@ -358,19 +351,32 @@
       const tMat=(state.tailor||[]).filter(x=>x.kind!=="Income").reduce((s,x)=>s+Number(x.amount||0),0);
 
       kpiInc.textContent=fmtRs(inc);kpiExp.textContent=fmtRs(exp);kpiBal.textContent=fmtRs(inc-exp);kpiTailor.textContent=fmtRs(tEarn-tMat);
-      monthCompare.textContent=`${selM==="ALL"?"All Months":selM} • ${txns.length} entries`;
-
-      const alertMode=exp>inc;avatar3d.className="avatar-3d "+(alertMode?"alert":"");mouthCoach.setAttribute("d",alertMode?"M39 71 Q50 62 61 71":"M39 65 Q50 73 61 65");
-      const pairs=langTa?[["சூப்பர் கணேஷ்! மாதம் மாற்றிப் பார்க்கலாம்.","💧 2.5–3L தண்ணீர் குடிங்க."],["புதிய category type பண்ணி save பண்ணினா button-ஆக மாறும்.","🥗 புரதம் & நார்ச்சத்து சேருங்க."],["சர்குரு & சங்கீதா ஆரோக்கியம் முக்கியம்.","😴 தூக்கம் தவறாதீங்க."]]:[["Switch months anytime to review history.","💧 Drink 2.5–3L water."],["New categories auto-save as 1-tap buttons.","🥗 Balance protein & fiber."],["Prioritize Sangeetha & Sarguru.","😴 Steady sleep matters."]];
-      coachMsg.textContent=pairs[cIdx%3][0];coachTip.textContent=pairs[cIdx%3][1];
+      monthSummary.textContent=`${selM==="ALL"?"All Months":selM} • ${shown.length} rows`;
 
       const byCat={};txns.filter(x=>String(x.type).toLowerCase()!=="income").forEach(x=>{byCat[x.category||"General"]=(byCat[x.category||"General"]||0)+Number(x.amount||0);});
       const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,6);const maxC=top[0]?.[1]||1;
-      catBars.innerHTML=top.map(([k,v])=>`<div class="cat-row"><div class="cat-meta"><span>${k}</span><span>${fmtRs(v)}</span></div><div class="track"><div class="fill" style="width:${Math.round((v/maxC)*100)}%"></div></div></div>`).join("")||"—";
-      spendAdvice.className="advise-box "+(alertMode?"advise-warn":"advise-good");
-      spendAdvice.textContent=alertMode?(langTa?`⚠️ ${selM} செலவு ${fmtRs(exp-inc)} அதிகம்`:`⚠️ ${selM} deficit ${fmtRs(exp-inc)}`):(langTa?`✅ ${selM} செலவு கட்டுப்பாட்டில் உள்ளது`:`✅ ${selM} healthy balance`);
+      const topCatName=top[0]?.[0]||"—";
+      catBars.innerHTML=top.map(([k,v])=>`<div class="cat-row"><div class="cat-meta"><span>${k}</span><span>${fmtRs(v)}</span></div><div class="track"><div class="fill" style="width:${Math.round((v/maxC)*100)}%"></div></div></div>`).join("")||`<div style="color:#64748b;font-size:.82rem">No expense rows in ${selM}.</div>`;
 
-      txnBody.innerHTML=shown.slice(0,50).map(x=>`<tr><td>${x.date}</td><td><span class="pill ${String(x.type).toLowerCase()==="income"?"in":"ex"}">${x.type}</span></td><td>${x.category}</td><td>${fmtRs(x.amount)}</td><td>${x.note||"—"}</td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('transactions','${x._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('transactions','${x._id}')">🗑</button></div></td></tr>`).join("");
+      const alertMode=exp>inc;
+      avatar3d.className="avatar-3d "+(advMode==="doc"?"doctor":alertMode?"alert":"");
+      mouthCoach.setAttribute("d",alertMode&&advMode==="fin"?"M39 71 Q50 62 61 71":"M39 65 Q50 73 61 65");
+
+      if(advMode==="fin"){
+        advMsg.textContent=alertMode?(langTa?`⚠️ ${selM} செலவு ${fmtRs(exp-inc)} அதிகம் — ${topCatName} குறைக்கலாம்.`:`⚠️ ${selM} deficit ${fmtRs(exp-inc)} — cap ${topCatName}.`):(langTa?`✅ ${selM} சேமிப்பு அருமை!`:`✅ ${selM} savings on track.`);
+        advSub.textContent=langTa?"அடுத்த மாதம் Rent/Tailor வருமானத்தை முன் கூட்டியே திட்டமிடுங்க.":"Plan next month's rent & tailoring cashflow early.";
+      } else if(advMode==="praise"){
+        advMsg.textContent=langTa?"🌟 சூப்பர் கணேஷ்! ஒவ்வொரு செலவையும் துல்லியமாக பதிவு பண்றீங்க.":"🌟 Great consistency Ganesh! Every rupee is tracked.";
+        advSub.textContent=langTa?"சங்கீதா தையல் & குடும்ப ஒற்றுமை தான் உங்கள் பெரிய பலம்.":"Sangeetha's craft & family discipline stand out.";
+      } else {
+        advMsg.textContent=langTa?"🩺 2.5–3L தண்ணீர்; 7–8 மணி நேர தூக்கம்; கீரை/புரதம் அவசியம்.":"🩺 2.5–3L water, 7–8h sleep, greens & protein.";
+        advSub.textContent=langTa?"சர்குரு (1m) & சங்கீதாவுக்கு pediatrician ஆலோசனை தொடரவும்.":"Follow pediatrician guidance for Sarguru & Sangeetha.";
+      }
+
+      spendAdvice.className="advise-box "+(alertMode?"advise-warn":"advise-good");
+      spendAdvice.textContent=alertMode?(langTa?`⚠️ Top spend: ${topCatName}`:`⚠️ Top spend: ${topCatName}`):(langTa?"✅ Surplus month":"✅ Surplus month");
+
+      txnBody.innerHTML=shown.slice(0,60).map(x=>`<tr><td>${x.date}</td><td><span class="pill ${String(x.type).toLowerCase()==="income"?"in":"ex"}">${x.type}</span></td><td>${x.category}</td><td>${fmtRs(x.amount)}</td><td>${x.note||"—"}</td><td><div class="act-wrap"><button class="btn btn-soft btn-xs" onclick="requestEdit('transactions','${x._id}')">✏️</button><button class="btn btn-danger btn-xs" onclick="requestDelete('transactions','${x._id}')">🗑</button></div></td></tr>`).join("")||`<tr><td colspan="6">—</td></tr>`;
 
       const orders=[...new Set((state.tailor||[]).map(x=>x.orderKey).filter(Boolean))];
       orderLookup.innerHTML=`<option value="">-- Order --</option>`+orders.map(o=>`<option>${o}</option>`).join("");
@@ -386,7 +392,7 @@
     function statusTag(v,t){if(v<t*.7)return"Low";if(v>t*1.15)return"High";return"OK";}
     function renderDietCards(){dietCards.innerHTML=MEMBERS.map(m=>{const logs=state.diet.filter(x=>x.member===m.name);const sum=logs.reduce((a,x)=>({p:a.p+x.p,f:a.f+x.f,c:a.c+x.c,fat:a.fat+x.fat}),{p:0,f:0,c:0,fat:0});return `<div class="card"><h2>${m.name} <span class="pill in">${calcAge(m.dob)}</span></h2><div class="macro-grid"><div class="macro-box"><b>Protein</b><br>${sum.p}/${m.target.p}g (${statusTag(sum.p,m.target.p)})</div><div class="macro-box"><b>Fiber</b><br>${sum.f}/${m.target.f}g (${statusTag(sum.f,m.target.f)})</div><div class="macro-box"><b>Carbs</b><br>${sum.c}/${m.target.c}g (${statusTag(sum.c,m.target.c)})</div><div class="macro-box"><b>Fat</b><br>${sum.fat}/${m.target.fat}g (${statusTag(sum.fat,m.target.fat)})</div></div></div>`;}).join("");}
     function copyReport(){navigator.clipboard?.writeText(`Narpavi (${monthSelector.value}): ${kpiInc.textContent} / ${kpiExp.textContent} / ${kpiBal.textContent}`);toast("Copied ✓");}
-    function exportAllCSV(){const rows=[["Date","Type","Category","Amount","Note"],...(state.transactions||[]).map(x=>[x.date,x.type,x.category,x.amount,x.note])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download=`narpavi-v11-${today}.csv`;a.click();}
+    function exportAllCSV(){const rows=[["Date","Type","Category","Amount","Note"],...(state.transactions||[]).map(x=>[x.date,x.type,x.category,x.amount,x.note])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download=`narpavi-v12-${today}.csv`;a.click();}
   </script>
 </body>
 </html>
