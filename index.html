@@ -191,7 +191,6 @@
       <div class="kpi rem"><small>Tailor Profit</small><b id="kpiTailor">Rs.0</b></div>
     </section>
 
-    <!-- MONEY TAB -->
     <section id="tab-money" class="tab active">
       <div class="budget-banner">
         <div>
@@ -206,7 +205,6 @@
         </div>
       </div>
 
-      <!-- Category-wise Multiple Budgets -->
       <div class="card" id="catBudgetCard">
         <h2>
           <span>📊 Category-wise Budgets <span class="pill info" id="allocBadge">Allocated: Rs.0 / Rs.0</span></span>
@@ -265,7 +263,6 @@
         </div>
       </div>
 
-      <!-- Accounts & Net Worth (Hideable + PIN-lockable) -->
       <div class="card" id="acctCardWrap">
         <h2>
           <span>🏦 Accounts & Net Worth</span>
@@ -291,7 +288,6 @@
       </div>
     </section>
 
-    <!-- TAILOR TAB -->
     <section id="tab-tailor" class="tab">
       <div class="card">
         <h2>🧵 சங்கீதா தையல் (Auto Customer & Material Lists)</h2>
@@ -306,7 +302,6 @@
       </div>
     </section>
 
-    <!-- RENT & PROPERTY MANAGER -->
     <section id="tab-rent" class="tab">
       <div class="card">
         <h2>🏠🏪 Property Manager (Agreement From-To, Increment, Members & Ledger)</h2>
@@ -405,6 +400,7 @@
     ]);
 
     const fmtRs=(n)=>`Rs.${Number(n||0).toLocaleString("en-IN")}`;
+    function normalizeDateStr(v){if(!v)return"";const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(s);return isNaN(d)?s.slice(0,10):d.toISOString().slice(0,10);}
     function parseMonthKey(val){const s=String(val||"").trim();if(/^\d{4}-\d{2}/.test(s))return s.slice(0,7);const m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,"0")}`;const d=new Date(s);return isNaN(d)?"":`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;}
     function cleanPhone(p){const d=String(p||"").replace(/\D/g,"");return d.length===10?"91"+d:d;}
     function waUrl(phone,msg){return `https://wa.me/${cleanPhone(phone)}?text=${encodeURIComponent(msg)}`;}
@@ -482,18 +478,47 @@
 
     function parseApiPayload(data){
       if(!data||data.ok===false)return false;
-      const txSrc=data.transactions||data.Transactions||data.rows||[];
-      if(Array.isArray(txSrc)&&txSrc.length)state.transactions=txSrc.map((x,i)=>({_id:"tx-"+i,date:String(x.Date||x.date||"").slice(0,10),type:String(x.Type||x.type||"Expense"),category:String(x.Category||x.category||"General"),account:x.Account||x.From_Account||"Cash",amount:Number(x.Amount??x.amount??0),note:String(x.Sub_Note||x.note||"")}));
-      const tlSrc=data.tailor||data.Tailoring_Ledger||[];
-      if(Array.isArray(tlSrc)&&tlSrc.length)state.tailor=tlSrc.map((x,i)=>({_id:"tl-"+i,date:String(x.Date||x.date||"").slice(0,10),kind:x.Kind||x.kind||"Income",orderKey:x.Ref||x.orderKey||"Order",item:x.Item||x.item||"",amount:Number(x.Amount??x.amount??0)}));
+      const root=Array.isArray(data)?{rows:data}:(data.data&&!Array.isArray(data.data)?data.data:data);
+      const txSrc=root.transactions||root.Transactions||root.rows||(Array.isArray(data.data)?data.data:[]);
+      if(Array.isArray(txSrc)){
+        state.transactions=txSrc.map((x,i)=>({
+          _id:x.Transaction_ID||x._id||("tx-"+i),
+          date:normalizeDateStr(x.Date||x.date),
+          type:String(x.Type||x.type||"Expense").trim(),
+          category:String(x.Category||x.category||"General").trim(),
+          account:String(x.Account||x.From_Account||x.from_account||"Cash").trim(),
+          amount:Number(x.Amount??x.amount??0),
+          note:String(x.Sub_Note||x.note||"").trim()
+        }));
+      }
+      const tlSrc=root.tailor||root.Tailoring_Ledger||[];
+      if(Array.isArray(tlSrc)){
+        state.tailor=tlSrc.map((x,i)=>({
+          _id:x._id||("tl-"+i),
+          date:normalizeDateStr(x.Date||x.date),
+          kind:x.Kind||x.kind||"Income",
+          orderKey:x.Ref||x.orderKey||"Order",
+          item:x.Item||x.item||"",
+          amount:Number(x.Amount??x.amount??0)
+        }));
+      }
       return true;
     }
     async function syncAll(){
       syncStatus.textContent="Syncing...";
       const url=`${API_URL}?key=${encodeURIComponent(KEY)}&_t=${Date.now()}`;
-      try{const res=await fetch(url);const data=await res.json();if(parseApiPayload(data)){saveLocal();syncStatus.textContent="Synced ✓";renderChips();renderAll();return;}}catch(e){}
+      try{
+        const res=await fetch(url,{cache:"no-store"});
+        const data=await res.json();
+        if(parseApiPayload(data)){saveLocal();syncStatus.textContent=`Synced ✓ (${state.transactions.length})`;renderChips();renderAll();return;}
+      }catch(e){}
       const cb="narpavi_cb_"+Date.now();
-      window[cb]=(data)=>{try{if(parseApiPayload(data)){saveLocal();syncStatus.textContent="Synced ✓";renderChips();renderAll();}}finally{delete window[cb];}};
+      window[cb]=(data)=>{
+        try{
+          if(parseApiPayload(data)){saveLocal();syncStatus.textContent=`Synced ✓ (${state.transactions.length})`;renderChips();renderAll();}
+          else{syncStatus.textContent="API error";}
+        }finally{delete window[cb];}
+      };
       const s=document.createElement("script");s.src=`${url}&callback=${cb}`;s.onerror=()=>{syncStatus.textContent="Cache";};document.body.appendChild(s);
     }
     async function postAction(payload){try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,key:KEY})});}catch(e){}}
