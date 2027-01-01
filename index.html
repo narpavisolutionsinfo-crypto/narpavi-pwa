@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Narpavi Money & Life Hub v16.0</title>
+  <title>Narpavi Money & Life Hub v16.1</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ec4899" />
   <style>
@@ -70,7 +70,7 @@
     th,td{padding:7px 5px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:middle}
     th{color:var(--muted);font-size:.68rem;text-transform:uppercase}
     .pill{padding:2px 7px;border-radius:999px;font-size:.68rem;font-weight:800;display:inline-block}
-    .in{background:#dcfce7;color:#166534}.ex{background:#fee2e2;color:#991b1b}.warn{background:#fef3c7;color:#92400e}
+    .in{background:#dcfce7;color:#166534}.ex{background:#fee2e2;color:#991b1b}.warn{background:#fef3c7;color:#92400e}.info{background:#e0e7ff;color:#3730a3}
     .tab{display:none}.tab.active{display:block}
     .nav{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid #e2e8f0;border-radius:22px;padding:6px 4px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;box-shadow:0 14px 32px rgba(15,23,42,.16)}
     .nav button{background:transparent;border:0;color:#64748b;padding:6px 2px;border-radius:14px;font-size:.66rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -102,6 +102,7 @@
     .acct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:720px){.acct-grid{grid-template-columns:1fr}}
     .acct-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:12px}
     .b-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin-top:8px}
+    .unb-strip{margin-top:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:10px 12px;font-size:.78rem}
   </style>
 </head>
 <body>
@@ -110,7 +111,7 @@
   <div class="lock" id="lockScreen">
     <div class="lock-box">
       <div style="font-size:2.2rem">🔐</div>
-      <h2 style="margin:6px 0 4px">Narpavi Hub v16.0</h2>
+      <h2 style="margin:6px 0 4px">Narpavi Hub v16.1</h2>
       <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN (1234)" style="text-align:center;margin:10px 0" />
       <button class="btn btn-grad" style="width:100%" onclick="unlockApp()">Unlock</button>
     </div>
@@ -136,7 +137,7 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>✨ Narpavi Money & Life Hub v16.0</h1>
+          <h1>✨ Narpavi Money & Life Hub v16.1</h1>
           <div class="status"><span id="syncStatus">Ready</span> • <span id="monthSummary"></span></div>
         </div>
         <div class="hero-controls">
@@ -208,7 +209,7 @@
       <!-- Category-wise Multiple Budgets -->
       <div class="card" id="catBudgetCard">
         <h2>
-          <span>📊 Category-wise Monthly Budgets (Multiple)</span>
+          <span>📊 Category-wise Budgets <span class="pill info" id="allocBadge">Allocated: Rs.0 / Rs.0</span></span>
           <span style="display:flex;gap:6px">
             <button class="btn btn-soft btn-xs" onclick="toggleBudgetSection()">👁️ Hide</button>
             <button class="btn btn-danger btn-xs" onclick="lockBudgetSection()">🔒 PIN Hide</button>
@@ -220,6 +221,7 @@
           <input id="nbAmt" type="number" placeholder="Budget Limit Rs."/>
           <button class="btn btn-mint" onclick="addCategoryBudget()">➕ Add Budget</button>
         </div>
+        <div id="unbudgetedBox"></div>
         <div id="catBudgetList"></div>
       </div>
       <div class="card" id="catBudgetHidden" style="display:none;text-align:center">
@@ -385,7 +387,7 @@
     const today=new Date().toISOString().slice(0,10);
     tDate.value=today; rlMonth.value=today.slice(0,7);
 
-    let state=JSON.parse(localStorage.getItem("narpavi_v16_cache")||localStorage.getItem("narpavi_v15_cache")||"{}");
+    let state=JSON.parse(localStorage.getItem("narpavi_v16_1_cache")||localStorage.getItem("narpavi_v16_cache")||"{}");
     state.transactions=(state.transactions||[]).map((x,i)=>({...x,_id:x._id||"tx-"+i,account:x.account||"Cash"}));
     state.tailor=(state.tailor||[]).map((x,i)=>({...x,_id:x._id||"tl-"+i}));
     state.customCats=state.customCats||[]; state.savedCustomers=state.savedCustomers||[]; state.savedMaterials=state.savedMaterials||[];
@@ -433,6 +435,7 @@
       else state.categoryBudgets.push({_id:"cb-"+Date.now(),category:cat,limit:lim});
       nbCat.value="";nbAmt.value="";saveLocal();renderAll();toast("Category budget saved ✓");
     }
+    function quickSetBudget(cat,amt){nbCat.value=cat;nbAmt.value=Math.ceil(amt/500)*500;nbAmt.focus();toast(`Set limit for ${cat} & tap Add`);}
     function editCategoryBudget(id){requestEdit("categoryBudgets",id);}
     function deleteCategoryBudget(id){requestDelete("categoryBudgets",id);}
 
@@ -441,7 +444,7 @@
     function loadUnitIntoForm(){const r=(state.rents||[]).find(x=>x.unit===rentUnit.value);if(!r)return;rentTenant.value=r.tenant==="—"?"":r.tenant;rentPhone.value=r.phone||"";rentEmerg.value=r.emerg||"";rentAmt.value=r.rent||"";rentAdv.value=r.advance||"";rentFrom.value=r.from||today;rentTo.value=r.to||"";rentCycle.value=r.cycle||"Yearly (12m)";rentIncPct.value=r.incPct||"";rentPaint.value=r.paint||"";rentEbProc.value=r.ebProc||"";draftMembers=Array.isArray(r.members)?r.members.map(m=>({...m})):[];renderDraftMembers();}
     function addTenantMember(){const name=(mName.value||"").trim();const aadhaar=(mAadhaar.value||"").trim();if(!name)return toast("Enter member name");draftMembers.push({name,aadhaar});mName.value="";mAadhaar.value="";renderDraftMembers();}
     function removeDraftMember(i){draftMembers.splice(i,1);renderDraftMembers();}
-    function renderDraftMembers(){draftMembersList.innerHTML=draftMembers.map((m,i)=>`<span class="member-tag">👤 ${m.name} ${m.aadhaar?`• 🪪 ${m.aadhaar}`:""} <button type="button" class="btn btn-danger btn-xs" onclick="removeDraftMember(${i})">×</button></span>`).join("");}
+    function renderDraftMembers(){draftMembersList.innerHTML=draftMembers.map((m,i)=>`<span class="member-tag">👤 ${m.name} ${m.aadhaar?`• 🪪 [Aadhaar Redacted]`:""} <button type="button" class="btn btn-danger btn-xs" onclick="removeDraftMember(${i})">×</button></span>`).join("");}
     function setAdvMode(m){advMode=m;modeFin.classList.toggle("active",m==="fin");modePraise.classList.toggle("active",m==="praise");modeDoc.classList.toggle("active",m==="doc");renderAll();}
     function onMonthSelect(){userPickedMonth=true;renderAll();}
     function setType(tp){currentType=tp;segExp.classList.toggle("active",tp==="Expense");segInc.classList.toggle("active",tp==="Income");}
@@ -494,7 +497,7 @@
       const s=document.createElement("script");s.src=`${url}&callback=${cb}`;s.onerror=()=>{syncStatus.textContent="Cache";};document.body.appendChild(s);
     }
     async function postAction(payload){try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,key:KEY})});}catch(e){}}
-    function saveLocal(){localStorage.setItem("narpavi_v16_cache",JSON.stringify(state));}
+    function saveLocal(){localStorage.setItem("narpavi_v16_1_cache",JSON.stringify(state));}
 
     function saveTxn(){const amt=Number(tAmt.value||0);if(!amt)return;const cat=(tCat.value||"General").trim();if(!DEFAULT_CATS.includes(cat)&&!(state.customCats||[]).includes(cat))state.customCats.push(cat);const row={_id:"tx-"+Date.now(),date:tDate.value||today,type:currentType,category:cat,account:tAcct.value,amount:amt,note:tNote.value};state.transactions.unshift(row);saveLocal();renderChips();const mk=parseMonthKey(row.date);if(mk){monthSelector.value=mk;userPickedMonth=true;}renderAll();postAction({action:"add_transaction",...row});tAmt.value="";tNote.value="";toast("Saved ✓");}
     function saveStitchIncome(){const amt=Number(sAmt.value||0);const cust=(sCust.value||"").trim();if(!cust||!amt)return;if(!state.savedCustomers.includes(cust))state.savedCustomers.push(cust);const k=`${cust} - ${sItem.value||"Stitch"}`;const row={_id:"tl-"+Date.now(),date:today,kind:"Income",orderKey:k,item:sItem.value||"Stitch",amount:amt};state.tailor.unshift(row);smOrder.value=k;saveLocal();renderChips();renderAll();postAction({action:"add_tailor_entry",...row,ref:k});sAmt.value="";toast("✓");}
@@ -536,8 +539,20 @@
       budgetRing.style.setProperty("--pct",pctLeft+"%");
       budgetPct.innerHTML=`${pctLeft}%<br><small style="font-size:.58rem;color:#64748b">Left</small>`;
 
+      const allocated=(state.categoryBudgets||[]).reduce((s,b)=>s+Number(b.limit||0),0);
+      allocBadge.textContent=`Allocated: ${fmtRs(allocated)} / ${fmtRs(bud)}`;
+      allocBadge.className="pill "+(allocated>bud?"ex":"info");
+
       const byCatExp={};
       txns.filter(x=>String(x.type).toLowerCase()!=="income").forEach(x=>{byCatExp[x.category||"General"]=(byCatExp[x.category||"General"]||0)+Number(x.amount||0);});
+
+      const budgetedKeys=new Set((state.categoryBudgets||[]).map(b=>b.category.toLowerCase()));
+      const unbudgeted=Object.entries(byCatExp).filter(([k])=>!budgetedKeys.has(k.toLowerCase())).sort((a,b)=>b[1]-a[1]);
+      const unbTotal=unbudgeted.reduce((s,[,v])=>s+v,0);
+      unbudgetedBox.innerHTML=unbudgeted.length?`<div class="unb-strip">
+        <div style="font-weight:800;color:#92400e">⚠️ Unbudgeted Expenses: ${fmtRs(unbTotal)} (${unbudgeted.length} categories)</div>
+        <div class="chips" style="margin-top:6px;margin-bottom:0">${unbudgeted.map(([k,v])=>`<button type="button" class="btn btn-soft btn-xs" onclick="quickSetBudget('${k.replace(/'/g,"\\'")}',${v})">+ ${k}: ${fmtRs(v)}</button>`).join("")}</div>
+      </div>`:"";
 
       catBudgetList.innerHTML=(state.categoryBudgets||[]).map(b=>{
         const spent=byCatExp[b.category]||0;
@@ -606,7 +621,7 @@
     function statusTag(v,t){if(v<t*.7)return"Low";if(v>t*1.15)return"High";return"OK";}
     function renderDietCards(){dietCards.innerHTML=MEMBERS.map(m=>{const logs=state.diet.filter(x=>x.member===m.name);const sum=logs.reduce((a,x)=>({p:a.p+x.p,f:a.f+x.f,c:a.c+x.c,fat:a.fat+x.fat}),{p:0,f:0,c:0,fat:0});return `<div class="card"><h2>${m.name} <span class="pill in">${calcAge(m.dob)}</span></h2><div class="macro-grid"><div class="macro-box"><b>Protein</b><br>${sum.p}/${m.target.p}g (${statusTag(sum.p,m.target.p)})</div><div class="macro-box"><b>Fiber</b><br>${sum.f}/${m.target.f}g (${statusTag(sum.f,m.target.f)})</div><div class="macro-box"><b>Carbs</b><br>${sum.c}/${m.target.c}g (${statusTag(sum.c,m.target.c)})</div><div class="macro-box"><b>Fat</b><br>${sum.fat}/${m.target.fat}g (${statusTag(sum.fat,m.target.fat)})</div></div></div>`;}).join("");}
     function copyReport(){navigator.clipboard?.writeText(`Narpavi (${monthSelector.value}): ${kpiInc.textContent} / ${kpiExp.textContent} / ${kpiBal.textContent}`);toast("Copied ✓");}
-    function exportAllCSV(){const rows=[["Date","Type","Category","Account","Amount","Note"],...(state.transactions||[]).map(x=>[x.date,x.type,x.category,x.account||"Cash",x.amount,x.note])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download=`narpavi-v16-${today}.csv`;a.click();}
+    function exportAllCSV(){const rows=[["Date","Type","Category","Account","Amount","Note"],...(state.transactions||[]).map(x=>[x.date,x.type,x.category,x.account||"Cash",x.amount,x.note])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download=`narpavi-v16-1-${today}.csv`;a.click();}
   </script>
 </body>
 </html>
